@@ -56,7 +56,7 @@ final class ExportPublishingTrendCsvAction
         throw_if($stream === false, RuntimeException::class, 'Unable to open temporary CSV stream.');
 
         foreach ($rows as $row) {
-            fputcsv($stream, $row);
+            fputcsv($stream, $row, escape: '');
         }
 
         rewind($stream);

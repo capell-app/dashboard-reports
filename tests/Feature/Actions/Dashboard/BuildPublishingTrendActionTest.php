@@ -118,10 +118,11 @@ it('resolves the publishing trend in a bounded number of grouped queries', funct
 
     BuildPublishingTrendAction::run(...dashboardReportsThisWeekRange());
 
+    $pagesTable = strtolower(DB::connection()->getQueryGrammar()->wrapTable('pages'));
     $pageSelectQueries = array_filter(
         DB::getQueryLog(),
         fn (array $entry): bool => str_starts_with(strtolower(ltrim((string) $entry['query'])), 'select')
-            && str_contains(strtolower((string) $entry['query']), ' from "pages"'),
+            && str_contains(strtolower((string) $entry['query']), ' from ' . $pagesTable),
     );
 
     DB::disableQueryLog();

@@ -349,7 +349,7 @@ it('renders content health issue links for an authenticated editor', function ()
                         id: 'scheduled_pages',
                         label: 'Scheduled pages',
                         count: 3,
-                        filterUrl: '/admin/pages?tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages',
+                        filterUrl: '/admin/pages?filters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages',
                     ),
                 ], DataCollection::class),
             );
@@ -363,7 +363,7 @@ it('renders content health issue links for an authenticated editor', function ()
     livewire(ContentHealthFilamentWidget::class)
         ->assertOk()
         ->assertSee('Scheduled pages')
-        ->assertSeeHtml('tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages');
+        ->assertSeeHtml('filters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages');
 
     expect($contentHealthDataProvider->buildCount)->toBe(1);
 });

@@ -77,7 +77,7 @@ final class BuildDefaultContentHealthAction
         }
 
         return $url . (str_contains($url, '?') ? '&' : '?') . Arr::query([
-            'tableFilters' => [
+            'filters' => [
                 self::PAGE_TABLE_FILTER_KEY => [
                     'value' => $issueId,
                 ],

@@ -42,10 +42,10 @@ it('builds filtered page resource deep links for each content health issue', fun
     $data = BuildDefaultContentHealthAction::run();
     $issues = capell_test_collect($data->issues->toArray())->keyBy('id');
 
-    expect(str_contains((string) $issues->get('scheduled_pages')['filterUrl'], 'tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages'))->toBeTrue()
-        ->and(str_contains((string) $issues->get('expired_pages')['filterUrl'], 'tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=expired_pages'))->toBeTrue()
-        ->and(str_contains((string) $issues->get('pages_without_urls')['filterUrl'], 'tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=pages_without_urls'))->toBeTrue()
-        ->and(str_contains((string) $issues->get('stale_pages')['filterUrl'], 'tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=stale_pages'))->toBeTrue();
+    expect(str_contains((string) $issues->get('scheduled_pages')['filterUrl'], 'filters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages'))->toBeTrue()
+        ->and(str_contains((string) $issues->get('expired_pages')['filterUrl'], 'filters%5Bdashboard_reports_health%5D%5Bvalue%5D=expired_pages'))->toBeTrue()
+        ->and(str_contains((string) $issues->get('pages_without_urls')['filterUrl'], 'filters%5Bdashboard_reports_health%5D%5Bvalue%5D=pages_without_urls'))->toBeTrue()
+        ->and(str_contains((string) $issues->get('stale_pages')['filterUrl'], 'filters%5Bdashboard_reports_health%5D%5Bvalue%5D=stale_pages'))->toBeTrue();
 });
 
 it('uses the configured stale page threshold through the content health provider', function (): void {
