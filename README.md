@@ -37,22 +37,65 @@ Screenshot contract: `docs/screenshots.json`.
 
 ![Dashboard report visibility settings](docs/screenshots/dashboard-report-settings.png)
 
-- Publishing trend dashboard widget (admin, required).
-- Content health dashboard widget (admin, optional).
-- Dashboard report visibility settings (admin, required).
+- Publishing trend dashboard widget (admin, required evidence).
+- Content health dashboard widget (admin, supplementary evidence).
+- Dashboard report visibility settings (admin, required evidence).
+- Publishing trend dashboard widget with admin sidebar menu open (admin, supplementary evidence).
 
 ## Technical Shape
 
-- Service providers: `Capell\DashboardReports\Providers\DashboardReportsServiceProvider`, `Capell\DashboardReports\Providers\AdminServiceProvider`.
-- Config files: `packages/dashboard-reports/config/capell-dashboard-reports.php`.
-- Filament classes: `DashboardReportsPageTableExtender`, `DashboardReportsDashboardSettingsContributor`, `ContentHealthFilamentWidget`, `PublishingTrendChartFilamentWidget`.
-- Actions: `BuildDefaultContentHealthAction`, `BuildPublishingTrendAction`, `ExportContentHealthCsvAction`, `ExportPublishingTrendCsvAction`, `SendDashboardReportDigestAction`.
-- Data objects: `PublishingTrendData`, `PublishingTrendPointData`, `ResolvedDashboardReportsSettingsData`.
-- Command signatures: `capell:dashboard-reports:export`, `capell:dashboard-reports:send-digest`.
-- Console command classes: `ExportDashboardReportCommand`, `SendDashboardReportDigestCommand`.
-- Manifest contributions: `dashboard-widget: Capell\DashboardReports\Manifest\DashboardReportsDashboardFilamentWidgetsContribution`.
-- Health checks: `Capell\DashboardReports\Health\DashboardReportsHealthCheck`.
-- Blade views: `packages/dashboard-reports/resources/views/widgets/content-health.blade.php`.
+### Service providers
+
+- `Capell\DashboardReports\Providers\DashboardReportsServiceProvider`
+- `Capell\DashboardReports\Providers\AdminServiceProvider`
+
+### Config files
+
+- `packages/dashboard-reports/config/capell-dashboard-reports.php`
+
+### Filament classes
+
+- `DashboardReportsPageTableExtender`
+- `DashboardReportsDashboardSettingsContributor`
+- `ContentHealthFilamentWidget`
+- `PublishingTrendChartFilamentWidget`
+
+### Actions
+
+- `BuildDefaultContentHealthAction`
+- `BuildPublishingTrendAction`
+- `ExportContentHealthCsvAction`
+- `ExportPublishingTrendCsvAction`
+- `SendDashboardReportDigestAction`
+
+### Data objects
+
+- `PublishingTrendData`
+- `PublishingTrendPointData`
+- `ResolvedDashboardReportsSettingsData`
+
+### Command signatures
+
+- `capell:dashboard-reports:export`
+- `capell:dashboard-reports:send-digest`
+
+### Console command classes
+
+- `ExportDashboardReportCommand`
+- `SendDashboardReportDigestCommand`
+
+### Manifest contributions
+
+- `dashboard-widget: Capell\DashboardReports\Manifest\DashboardReportsDashboardFilamentWidgetsContribution`
+
+### Health checks
+
+- `Capell\DashboardReports\Health\DashboardReportsHealthCheck`
+
+### Blade views
+
+- `packages/dashboard-reports/resources/views/widgets/content-health.blade.php`
+
 
 ## Data Model
 
@@ -63,7 +106,7 @@ This package has no schema impact. It extends Capell through `dashboard-widget` 
 - Required packages: `capell-app/admin`, `capell-app/core`.
 - Admin navigation: no admin page or resource contribution is declared.
 - Admin/editor extensions: `dashboard-widget: DashboardReportsDashboardFilamentWidgetsContribution`.
-- Permissions: none declared in `capell.json`.
+- Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
 - Public routes: none declared.
 - Database changes: no package migrations declared.
 - Config: `config/capell-dashboard-reports.php`.
@@ -86,8 +129,7 @@ This package has no schema impact. It extends Capell through `dashboard-widget` 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/dashboard-reports`.
-2. Review `config/capell-dashboard-reports.php` before enabling the package.
-3. Open the Publishing trend dashboard widget and confirm the admin workflow loads.
+2. Open the package admin surface at `/screenshot-fixtures/dashboard-reports/dashboard` and confirm Dashboard Reports is available.
 
 ## Next Steps
 
