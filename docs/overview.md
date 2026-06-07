@@ -13,9 +13,12 @@ Use it when a project needs a package-owned reporting layer, but does not need a
 
 - Content health reporting for scheduled pages, expired pages, pages without URLs, and stale published pages.
 - Publishing trend reporting across common date windows.
+- Filtered deep-links from content-health issue counts into the Page resource.
 - Dashboard widgets registered into the main Capell admin dashboard.
 - A `ContentHealthDataProvider` implementation that can replace the admin package's null provider when the package is installed.
-- Dashboard settings contribution for report visibility.
+- Dashboard settings contribution for report visibility, plus package config for the stale-page threshold.
+- CSV export for the content-health and publishing-trend widget data.
+- Diagnostics checks for package install state, provider binding, dashboard widget registration, dashboard settings contribution, and page-table filter registration.
 
 ## Admin Surface
 
@@ -26,7 +29,11 @@ Dashboard Reports registers these widgets through `CapellAdmin::registerDashboar
 | `ContentHealthWidget`        | Shows content issues that need editorial attention.    |
 | `PublishingTrendChartWidget` | Shows published and scheduled page activity over time. |
 
-`ContentHealthWidget` is only visible when the resolved content health provider returns at least one issue. Its data is computed and cached by Livewire for 300 seconds.
+`ContentHealthWidget` is only visible when the resolved content health provider returns at least one issue. Its data is computed and cached by Livewire for 300 seconds, and the package also memoises the provider result for the current request so `canView()` and `data()` share the same build.
+
+Content-health issue counts link to the Page resource with the package-owned `dashboard_reports_health` table filter preselected. The filter is registered through the admin `PageTableExtender` contract and covers scheduled pages, expired pages, pages without URLs, and stale published pages.
+
+The stale-page threshold defaults to 90 days and can be changed with `capell-dashboard-reports.stale_page_threshold_days`. The package clamps the resolved value to 1-3650 days, and the Content Health widget and Page resource drill-down filter share the same resolved threshold.
 
 ## Frontend Surface
 
@@ -34,11 +41,11 @@ Dashboard Reports is admin-only. It does not register public frontend routes, pu
 
 ## Screenshot Coverage
 
-The screenshot contract is stored in [screenshots.json](screenshots.json). Final capture should seed enough page state to show both the publishing trend chart and content health widget on the admin dashboard.
+The screenshot contract is stored in [screenshots.json](screenshots.json). The committed runtime captures show seeded page state for the publishing trend chart, content health issues, and dashboard widget visibility settings.
 
 ## Data Sources
 
-The package reads Capell core `Page` records through `SiteScope::applyForCurrentActor(...)`, so editors only see counts for sites they can access.
+The package reads Capell core `Page` records through `SiteScope::applyForCurrentActor(..., denyWhenMissingActor: true)`, so editors only see counts for sites they can access and non-admin/anonymous execution resolves empty report counts instead of unscoped site data.
 
 | Report             | Source                                                                      |
 | ------------------ | --------------------------------------------------------------------------- |
@@ -48,7 +55,28 @@ The package reads Capell core `Page` records through `SiteScope::applyForCurrent
 | Stale pages        | Published pages older than the configured stale-day threshold               |
 | Publishing trend   | Published and scheduled page counts bucketed across the selected date range |
 
-Dashboard Reports does not create reporting tables. It computes the current dashboard state from the installed site's page records.
+Dashboard Reports does not create reporting tables. It computes the current dashboard state from the installed site's page records. The publishing trend Action receives the dashboard's resolved date range from the widget, so chart buckets and headline totals use the same selected window.
+
+## CSV Export
+
+Export the current widget data from a host Capell app with:
+
+```bash
+php artisan capell:dashboard-reports:export content-health --path=storage/app/dashboard-content-health.csv
+php artisan capell:dashboard-reports:export publishing-trend --from=2026-05-01 --to=2026-06-01 --path=storage/app/dashboard-publishing-trend.csv
+```
+
+Omit `--path` to write CSV to stdout. `content-health` accepts `--stale-days`; `publishing-trend` accepts `--from` and `--to`.
+
+## Diagnostics
+
+`DashboardReportsHealthCheck` reports real Diagnostics results for:
+
+- Package installed state.
+- Content health provider availability.
+- Publishing Trend and Content Health widget registration.
+- Dashboard settings contributor registration.
+- Content-health Page resource filter registration.
 
 ## Extension Notes
 

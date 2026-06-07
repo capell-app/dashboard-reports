@@ -16,6 +16,13 @@ final class ContentHealthWidget extends Widget implements CapellWidgetContract
 {
     use GatedByRoleAndSettings;
 
+    /**
+     * Container key under which the content health build is memoised for the current
+     * request so a single dashboard render does not rebuild data once for canView()
+     * and again for data().
+     */
+    private const string REQUEST_MEMO_KEY = 'capell-dashboard-reports.content-health.request-memo';
+
     /** @var list<string> */
     protected static array $rolesConfigKeys = ['editor', 'admin', 'super_admin'];
 
@@ -31,20 +38,25 @@ final class ContentHealthWidget extends Widget implements CapellWidgetContract
     #[Override]
     public static function canView(): bool
     {
-        return self::canViewCheck() && self::hasContentHealthData();
+        return self::canViewCheck() && self::resolveContentHealthData()->issues->count() > 0;
     }
 
     #[Computed(persist: true, seconds: 300)]
     public function data(): ContentHealthData
     {
-        return resolve(ContentHealthDataProvider::class)->build();
+        return self::resolveContentHealthData();
     }
 
-    private static function hasContentHealthData(): bool
+    private static function resolveContentHealthData(): ContentHealthData
     {
-        return resolve(ContentHealthDataProvider::class)
-            ->build()
-            ->issues
-            ->count() > 0;
+        app()->scopedIf(
+            self::REQUEST_MEMO_KEY,
+            static fn (): ContentHealthData => resolve(ContentHealthDataProvider::class)->build(),
+        );
+
+        /** @var ContentHealthData $data */
+        $data = app()->make(self::REQUEST_MEMO_KEY);
+
+        return $data;
     }
 }
