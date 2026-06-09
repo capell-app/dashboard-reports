@@ -25,7 +25,8 @@ final class ExportDashboardReportCommand extends Command
 
     public function handle(): int
     {
-        $report = (string) $this->argument('report');
+        $reportOption = $this->argument('report');
+        $report = is_string($reportOption) ? $reportOption : '';
 
         if (! in_array($report, ['content-health', 'publishing-trend'], true)) {
             $this->components->error(__('capell-dashboard-reports::dashboard.export_invalid_report'));
@@ -39,7 +40,7 @@ final class ExportDashboardReportCommand extends Command
             $rangeStart = $this->rangeStart();
             $rangeEnd = $this->rangeEnd();
 
-            if ($rangeStart === null || $rangeEnd === null) {
+            if (! $rangeStart instanceof CarbonImmutable || ! $rangeEnd instanceof CarbonImmutable) {
                 return self::INVALID;
             }
 
@@ -61,7 +62,7 @@ final class ExportDashboardReportCommand extends Command
             return self::SUCCESS;
         }
 
-        File::ensureDirectoryExists((string) dirname($path));
+        File::ensureDirectoryExists(dirname($path));
         File::put($path, $csv);
 
         $this->components->info(__('capell-dashboard-reports::dashboard.export_written', [

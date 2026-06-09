@@ -8,6 +8,9 @@ use Capell\Admin\Data\Dashboard\ContentHealthIssueData;
 use Lorisleiva\Actions\Concerns\AsObject;
 use RuntimeException;
 
+/**
+ * @method static string run(int $staleDays = BuildDefaultContentHealthAction::DEFAULT_STALE_DAYS)
+ */
 final class ExportContentHealthCsvAction
 {
     use AsObject;
@@ -48,9 +51,7 @@ final class ExportContentHealthCsvAction
     {
         $stream = fopen('php://temp', 'r+');
 
-        if ($stream === false) {
-            throw new RuntimeException('Unable to open temporary CSV stream.');
-        }
+        throw_if($stream === false, RuntimeException::class, 'Unable to open temporary CSV stream.');
 
         foreach ($rows as $row) {
             fputcsv($stream, $row);
@@ -61,9 +62,7 @@ final class ExportContentHealthCsvAction
         $csv = stream_get_contents($stream);
         fclose($stream);
 
-        if ($csv === false) {
-            throw new RuntimeException('Unable to read temporary CSV stream.');
-        }
+        throw_if($csv === false, RuntimeException::class, 'Unable to read temporary CSV stream.');
 
         return $csv;
     }
