@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\DashboardReports\Filament\Widgets;
 
-use Capell\Admin\Contracts\CapellWidgetContract;
+use Capell\Admin\Contracts\CapellFilamentWidgetContract;
 use Capell\Admin\Filament\Concerns\GatedByRoleAndSettings;
 use Capell\Admin\Filament\Concerns\HasDashboardDateRange;
 use Capell\Admin\Filament\Concerns\HasLineChartOptions;
@@ -13,7 +13,7 @@ use Capell\DashboardReports\Data\Dashboard\PublishingTrendPointData;
 use Filament\Widgets\ChartWidget;
 use Override;
 
-final class PublishingTrendChartWidget extends ChartWidget implements CapellWidgetContract
+final class PublishingTrendChartFilamentWidget extends ChartWidget implements CapellFilamentWidgetContract
 {
     use GatedByRoleAndSettings;
     use HasDashboardDateRange;
