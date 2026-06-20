@@ -9,8 +9,8 @@ use Capell\Admin\Enums\DashboardEnum;
 use Capell\Admin\Facades\CapellAdmin;
 use Capell\Admin\Settings\AdminSettings;
 use Capell\Core\Models\Page;
-use Capell\DashboardReports\Filament\Widgets\ContentHealthWidget;
-use Capell\DashboardReports\Filament\Widgets\PublishingTrendChartWidget;
+use Capell\DashboardReports\Filament\Widgets\ContentHealthFilamentWidget;
+use Capell\DashboardReports\Filament\Widgets\PublishingTrendChartFilamentWidget;
 use Capell\DashboardReports\Providers\AdminServiceProvider;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsContentHealthDataProvider;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsSettingsResolver;
@@ -30,41 +30,41 @@ beforeEach(function (): void {
 });
 
 it('registers dashboard-dashboard_reports dashboard widgets on the main dashboard', function (): void {
-    expect(CapellAdmin::getDashboardWidgets(DashboardEnum::Main))
-        ->toContain(PublishingTrendChartWidget::class)
-        ->toContain(ContentHealthWidget::class);
+    expect(CapellAdmin::getDashboardFilamentWidgets(DashboardEnum::Main))
+        ->toContain(PublishingTrendChartFilamentWidget::class)
+        ->toContain(ContentHealthFilamentWidget::class);
 });
 
 it('exposes dashboard report widget registrations through a package registry', function (): void {
     $registrations = resolve(DashboardReportWidgetRegistry::class)->registrations();
 
     expect($registrations->pluck('widget')->all())
-        ->toContain(PublishingTrendChartWidget::class)
-        ->toContain(ContentHealthWidget::class)
-        ->and($registrations->firstWhere('widget', PublishingTrendChartWidget::class)['dashboards'])
+        ->toContain(PublishingTrendChartFilamentWidget::class)
+        ->toContain(ContentHealthFilamentWidget::class)
+        ->and($registrations->firstWhere('widget', PublishingTrendChartFilamentWidget::class)['dashboards'])
         ->toBe([DashboardEnum::Main])
-        ->and($registrations->firstWhere('widget', ContentHealthWidget::class)['dashboards'])
+        ->and($registrations->firstWhere('widget', ContentHealthFilamentWidget::class)['dashboards'])
         ->toBe([DashboardEnum::Main]);
 });
 
 it('allows sibling packages to register dashboard report widgets without duplicate entries', function (): void {
     $registry = new DashboardReportWidgetRegistry;
     $registry
-        ->register(ContentHealthWidget::class, DashboardEnum::Main)
-        ->register(ContentHealthWidget::class, DashboardEnum::SystemHealth);
+        ->register(ContentHealthFilamentWidget::class, DashboardEnum::Main)
+        ->register(ContentHealthFilamentWidget::class, DashboardEnum::SystemHealth);
 
     app()->instance(DashboardReportWidgetRegistry::class, $registry);
 
-    $method = new ReflectionMethod(AdminServiceProvider::class, 'registerDashboardWidgets');
+    $method = new ReflectionMethod(AdminServiceProvider::class, 'registerDashboardFilamentWidgets');
     $method->invoke(new AdminServiceProvider(app()));
 
-    expect(CapellAdmin::getDashboardWidgets(DashboardEnum::Main))
-        ->toContain(PublishingTrendChartWidget::class)
-        ->toContain(ContentHealthWidget::class)
-        ->and(CapellAdmin::getDashboardWidgets(DashboardEnum::SystemHealth))
-        ->toContain(ContentHealthWidget::class)
+    expect(CapellAdmin::getDashboardFilamentWidgets(DashboardEnum::Main))
+        ->toContain(PublishingTrendChartFilamentWidget::class)
+        ->toContain(ContentHealthFilamentWidget::class)
+        ->and(CapellAdmin::getDashboardFilamentWidgets(DashboardEnum::SystemHealth))
+        ->toContain(ContentHealthFilamentWidget::class)
         ->and($registry->registrations()->filter(
-            static fn (array $registration): bool => $registration['widget'] === ContentHealthWidget::class
+            static fn (array $registration): bool => $registration['widget'] === ContentHealthFilamentWidget::class
                 && $registration['dashboards'] === [DashboardEnum::Main],
         )->count())->toBe(1);
 });
@@ -111,10 +111,10 @@ it('does not replace another package content health provider', function (): void
 });
 
 it('uses dashboard-dashboard_reports-owned translations and views for dashboard-dashboard_reports widgets', function (): void {
-    $contentHealthWidget = new ContentHealthWidget;
+    $contentHealthWidget = new ContentHealthFilamentWidget;
     $contentHealthView = (fn (): string => $this->view)->call($contentHealthWidget);
 
-    expect((new PublishingTrendChartWidget)->getHeading())->toBe(__('capell-dashboard-reports::dashboard.widget_publishing_trend'))
+    expect((new PublishingTrendChartFilamentWidget)->getHeading())->toBe(__('capell-dashboard-reports::dashboard.widget_publishing_trend'))
         ->and($contentHealthView)->toBe('capell-dashboard-reports::widgets.content-health');
 });
 
@@ -144,8 +144,8 @@ it('builds content health data once per request across canView and data', functi
 
     app()->instance(ContentHealthDataProvider::class, $countingContentHealthDataProvider);
 
-    expect(ContentHealthWidget::canView())->toBeTrue()
-        ->and((new ContentHealthWidget)->data()->issues->count())->toBe(1)
+    expect(ContentHealthFilamentWidget::canView())->toBeTrue()
+        ->and((new ContentHealthFilamentWidget)->data()->issues->count())->toBe(1)
         ->and($countingContentHealthDataProvider->buildCount)->toBe(1);
 });
 
@@ -173,11 +173,11 @@ it('forgets content health data between request scopes', function (): void {
 
     app()->instance(ContentHealthDataProvider::class, $countingContentHealthDataProvider);
 
-    $firstRequestData = (new ContentHealthWidget)->data();
+    $firstRequestData = (new ContentHealthFilamentWidget)->data();
 
     app()->forgetScopedInstances();
 
-    $secondRequestData = (new ContentHealthWidget)->data();
+    $secondRequestData = (new ContentHealthFilamentWidget)->data();
 
     expect($countingContentHealthDataProvider->buildCount)->toBe(2)
         ->and(collect($firstRequestData->issues->items())->first()?->count)->toBe(1)
@@ -207,7 +207,7 @@ it('builds content health data through the installed provider and widget data co
     };
 
     app()->instance(ContentHealthDataProvider::class, $widgetContentHealthDataProvider);
-    $widgetData = (new ContentHealthWidget)->data();
+    $widgetData = (new ContentHealthFilamentWidget)->data();
 
     $providerIssues = collect($providerData->issues->toArray())->keyBy('id');
     $firstWidgetIssue = collect($widgetData->issues->items())->first();
@@ -238,7 +238,7 @@ it('hides content health when the provider has no issues', function (): void {
 
     app()->instance(ContentHealthDataProvider::class, $emptyContentHealthDataProvider);
 
-    expect(ContentHealthWidget::canView())->toBeFalse()
+    expect(ContentHealthFilamentWidget::canView())->toBeFalse()
         ->and($emptyContentHealthDataProvider->buildCount)->toBe(1);
 });
 
@@ -270,7 +270,7 @@ it('hides content health for users outside the configured dashboard roles', func
 
     app()->instance(ContentHealthDataProvider::class, $contentHealthDataProvider);
 
-    expect(ContentHealthWidget::canView())->toBeFalse()
+    expect(ContentHealthFilamentWidget::canView())->toBeFalse()
         ->and($contentHealthDataProvider->buildCount)->toBe(0);
 });
 
@@ -279,7 +279,7 @@ it('hides content health when the dashboard setting is disabled', function (): v
 
     $settings = AdminSettings::instance();
     $settings->enabled_widgets = [
-        ContentHealthWidget::settingsKey() => false,
+        ContentHealthFilamentWidget::settingsKey() => false,
     ];
     $settings->save();
 
@@ -306,7 +306,7 @@ it('hides content health when the dashboard setting is disabled', function (): v
 
     app()->instance(ContentHealthDataProvider::class, $contentHealthDataProvider);
 
-    expect(ContentHealthWidget::canView())->toBeFalse()
+    expect(ContentHealthFilamentWidget::canView())->toBeFalse()
         ->and($contentHealthDataProvider->buildCount)->toBe(0);
 });
 
@@ -336,9 +336,9 @@ it('renders content health issue links for an authenticated editor', function ()
 
     app()->instance(ContentHealthDataProvider::class, $contentHealthDataProvider);
 
-    expect(ContentHealthWidget::canView())->toBeTrue();
+    expect(ContentHealthFilamentWidget::canView())->toBeTrue();
 
-    livewire(ContentHealthWidget::class)
+    livewire(ContentHealthFilamentWidget::class)
         ->assertOk()
         ->assertSee('Scheduled pages')
         ->assertSeeHtml('tableFilters%5Bdashboard_reports_health%5D%5Bvalue%5D=scheduled_pages');
