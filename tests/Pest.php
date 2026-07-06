@@ -4,4 +4,4 @@ declare(strict_types=1);
 
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
 
-pest()->extend(DashboardReportsTestCase::class)->group('dashboard-dashboard_reports')->in(__DIR__);
+pest()->extend(DashboardReportsTestCase::class)->group('dashboard-dashboard_reports')->in('.');
