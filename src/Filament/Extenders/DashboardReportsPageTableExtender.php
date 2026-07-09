@@ -7,6 +7,7 @@ namespace Capell\DashboardReports\Filament\Extenders;
 use Capell\Admin\Contracts\Extenders\PageTableExtender;
 use Capell\Core\Models\Page;
 use Capell\DashboardReports\Actions\Dashboard\BuildDefaultContentHealthAction;
+use Capell\DashboardReports\Enums\ContentHealthIssue;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsSettingsResolver;
 use Filament\Actions\BulkAction;
 use Filament\Tables\Columns\Column;
@@ -41,16 +42,7 @@ final class DashboardReportsPageTableExtender implements PageTableExtender
         return [
             SelectFilter::make(BuildDefaultContentHealthAction::PAGE_TABLE_FILTER_KEY)
                 ->label(__('capell-dashboard-reports::dashboard.content_health_filter'))
-                ->options([
-                    'scheduled_pages' => __('capell-dashboard-reports::dashboard.issue_scheduled_pages'),
-                    'expired_pages' => __('capell-dashboard-reports::dashboard.issue_expired_pages'),
-                    'pages_without_urls' => __('capell-dashboard-reports::dashboard.issue_pages_without_urls'),
-                    'stale_pages' => __('capell-dashboard-reports::dashboard.issue_stale_pages', [
-                        'days' => resolve(DashboardReportsSettingsResolver::class)
-                            ->settings()
-                            ->stalePageThresholdDays,
-                    ]),
-                ])
+                ->options(ContentHealthIssue::class)
                 ->query(fn (Builder $query, array $data): Builder => $this->applyHealthFilter($query, $data)),
         ];
     }
@@ -78,10 +70,10 @@ final class DashboardReportsPageTableExtender implements PageTableExtender
         }
 
         return match ($value) {
-            'scheduled_pages' => $query->pending(),
-            'expired_pages' => $query->expired(),
-            'pages_without_urls' => $query->whereDoesntHave('pageUrls'),
-            'stale_pages' => $query
+            ContentHealthIssue::ScheduledPages->value => $query->pending(),
+            ContentHealthIssue::ExpiredPages->value => $query->expired(),
+            ContentHealthIssue::PagesWithoutUrls->value => $query->whereDoesntHave('pageUrls'),
+            ContentHealthIssue::StalePages->value => $query
                 ->publishedDate()
                 ->where($query->getModel()->qualifyColumn('updated_at'), '<', now()->subDays(resolve(DashboardReportsSettingsResolver::class)
                     ->settings()

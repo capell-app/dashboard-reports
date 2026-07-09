@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use Capell\Admin\Contracts\Extenders\PageTableExtender;
 use Capell\Core\Models\Page;
+use Capell\DashboardReports\Enums\ContentHealthIssue;
 use Capell\DashboardReports\Filament\Extenders\DashboardReportsPageTableExtender;
 use Capell\DashboardReports\Filament\Widgets\PublishingTrendChartFilamentWidget;
 use Capell\DashboardReports\Health\DashboardReportsHealthCheck;
 use Capell\DashboardReports\Providers\DashboardReportsServiceProvider;
+use Capell\DashboardReports\Support\Dashboard\DashboardReportsSettingsResolver;
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
 use Carbon\CarbonImmutable;
 use Spatie\LaravelPackageTools\Package;
@@ -113,4 +115,15 @@ it('registers the content health page-table filter extender', function (): void 
         ->map(fn (PageTableExtender $extender): string => $extender::class);
 
     expect($extenders)->toContain(DashboardReportsPageTableExtender::class);
+});
+
+it('labels content health page-table filter options from an enum', function (): void {
+    $settings = resolve(DashboardReportsSettingsResolver::class)->settings();
+
+    expect(ContentHealthIssue::ScheduledPages->getLabel())->toBe(__('capell-dashboard-reports::dashboard.issue_scheduled_pages'))
+        ->and(ContentHealthIssue::ExpiredPages->getLabel())->toBe(__('capell-dashboard-reports::dashboard.issue_expired_pages'))
+        ->and(ContentHealthIssue::PagesWithoutUrls->getLabel())->toBe(__('capell-dashboard-reports::dashboard.issue_pages_without_urls'))
+        ->and(ContentHealthIssue::StalePages->getLabel())->toBe(__('capell-dashboard-reports::dashboard.issue_stale_pages', [
+            'days' => $settings->stalePageThresholdDays,
+        ]));
 });
