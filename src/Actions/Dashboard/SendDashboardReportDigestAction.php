@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Capell\DashboardReports\Actions\Dashboard;
 
+use Capell\Admin\Data\Dashboard\ContentHealthData;
+use Capell\Admin\Support\SiteScope;
+use Capell\DashboardReports\Data\Dashboard\PublishingTrendData;
 use Capell\DashboardReports\Notifications\DashboardReportDigestNotification;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -28,6 +31,8 @@ final class SendDashboardReportDigestAction
         $sent = 0;
         $skipped = 0;
         $previousUser = Auth::user();
+        /** @var array<string, array{contentHealth: ContentHealthData, publishingTrend: PublishingTrendData}> $snapshots */
+        $snapshots = [];
 
         try {
             foreach ($this->normalizeRecipients($recipients) as $email) {
@@ -41,11 +46,19 @@ final class SendDashboardReportDigestAction
 
                 Auth::guard()->setUser($actor);
 
-                $contentHealth = BuildDefaultContentHealthAction::run($staleDays);
-                $publishingTrend = BuildPublishingTrendAction::run($rangeStart, $rangeEnd);
+                $scopeKey = $this->scopeKey($actor);
+                $snapshots[$scopeKey] ??= [
+                    'contentHealth' => BuildDefaultContentHealthAction::run($staleDays),
+                    'publishingTrend' => BuildPublishingTrendAction::run($rangeStart, $rangeEnd),
+                ];
 
                 Notification::route('mail', $email)
-                    ->notify(new DashboardReportDigestNotification($contentHealth, $publishingTrend, $rangeStart, $rangeEnd));
+                    ->notify(new DashboardReportDigestNotification(
+                        $snapshots[$scopeKey]['contentHealth'],
+                        $snapshots[$scopeKey]['publishingTrend'],
+                        $rangeStart,
+                        $rangeEnd,
+                    ));
 
                 $sent++;
             }
@@ -95,5 +108,24 @@ final class SendDashboardReportDigestAction
             ->first();
 
         return $actor instanceof Authenticatable ? $actor : null;
+    }
+
+    private function scopeKey(Authenticatable $actor): string
+    {
+        if (SiteScope::isGlobalActor($actor)) {
+            return 'global';
+        }
+
+        if (! method_exists($actor, 'getAssignedSiteIds')) {
+            return 'none';
+        }
+
+        $siteIds = $actor->getAssignedSiteIds()
+            ->map(static fn (mixed $siteId): int => (int) $siteId)
+            ->sort()
+            ->values()
+            ->all();
+
+        return 'sites:' . implode(',', $siteIds);
     }
 }

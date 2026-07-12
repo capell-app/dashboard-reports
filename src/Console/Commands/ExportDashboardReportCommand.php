@@ -9,6 +9,9 @@ use Capell\DashboardReports\Actions\Dashboard\ExportContentHealthCsvAction;
 use Capell\DashboardReports\Actions\Dashboard\ExportPublishingTrendCsvAction;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Throwable;
 
@@ -16,6 +19,7 @@ final class ExportDashboardReportCommand extends Command
 {
     protected $signature = 'capell:dashboard-reports:export
         {report : Report to export: content-health or publishing-trend.}
+        {--actor= : Email address of the administrator whose authorised site scope is exported.}
         {--path= : Optional file path to write instead of printing CSV to stdout.}
         {--from= : Publishing trend range start date/time.}
         {--to= : Publishing trend range end date/time.}
@@ -24,6 +28,30 @@ final class ExportDashboardReportCommand extends Command
     protected $description = 'Export Dashboard Reports widget data as CSV.';
 
     public function handle(): int
+    {
+        $actor = $this->actor();
+
+        if (! $actor instanceof Authenticatable) {
+            $this->components->error(__('capell-dashboard-reports::dashboard.export_actor_required'));
+
+            return self::INVALID;
+        }
+
+        $previousUser = Auth::user();
+        Auth::guard()->setUser($actor);
+
+        try {
+            return $this->export();
+        } finally {
+            if ($previousUser instanceof Authenticatable) {
+                Auth::guard()->setUser($previousUser);
+            } else {
+                Auth::guard()->logout();
+            }
+        }
+    }
+
+    private function export(): int
     {
         $reportOption = $this->argument('report');
         $report = is_string($reportOption) ? $reportOption : '';
@@ -70,6 +98,22 @@ final class ExportDashboardReportCommand extends Command
         ]));
 
         return self::SUCCESS;
+    }
+
+    private function actor(): ?Authenticatable
+    {
+        $emailOption = $this->option('actor');
+        $email = is_string($emailOption) ? trim($emailOption) : '';
+        $modelClass = config('auth.providers.users.model');
+
+        if ($email === '' || ! is_string($modelClass) || ! is_subclass_of($modelClass, Model::class)
+            || ! is_subclass_of($modelClass, Authenticatable::class)) {
+            return null;
+        }
+
+        $actor = $modelClass::query()->where('email', $email)->first();
+
+        return $actor instanceof Authenticatable ? $actor : null;
     }
 
     private function staleDays(): int

@@ -25,7 +25,7 @@ it('declares package configuration and health compatibility', function (): void 
         ->and(DashboardReportsServiceProvider::$packageName)->toBe('capell-app/dashboard-reports')
         ->and($package->name)->toBe('capell-dashboard-reports')
         ->and($package->viewNamespace)->toBe('capell-dashboard-reports')
-        ->and(DashboardReportsHealthCheck::compatibleCapellApiVersion())->toBe('^0.0');
+        ->and(DashboardReportsHealthCheck::compatibleCapellApiVersion())->toBe('^4.0');
 });
 
 it('builds publishing trend widget chart datasets from action data', function (): void {

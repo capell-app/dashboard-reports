@@ -23,6 +23,7 @@ return [
     'export_invalid_date' => 'The :option date is not valid.',
     'export_invalid_range' => 'The publishing trend export start date must be before the end date.',
     'export_invalid_report' => 'Choose either content-health or publishing-trend.',
+    'export_actor_required' => 'Provide --actor with the email address of an existing administrator whose authorised site scope should be exported.',
     'export_total_row' => 'Total',
     'export_written' => 'Dashboard report CSV written to :path.',
     'group_dashboard-dashboard_reports' => 'Dashboard Reports',
