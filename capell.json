@@ -1,0 +1,148 @@
+{
+    "manifest-version": 3,
+    "name": "capell-app/dashboard-reports",
+    "slug": "dashboard-reports",
+    "displayName": "Dashboard Reports",
+    "kind": "package",
+    "capellApiVersion": "^0.0.1",
+    "version": "0.0.x-dev",
+    "description": "Dashboard Reports surfaces editorial health and publishing momentum directly on the Capell admin dashboard, so owners and editors see what needs attention the moment they log in. The Content Health widget flags scheduled, expired, stale, and URL-less pages with one-click deep-links into the page list, while the Publishing Trend chart tracks published-vs-scheduled activity across any date window. All counts respect each user's site access, and report visibility is toggleable per dashboard. Built on testable Actions and typed Data objects so teams can extend the reporting layer instead of bolting on a bespoke analytics package.",
+    "product": {
+        "group": "Capell Operations",
+        "tier": "premium",
+        "bundle": "operations"
+    },
+    "namespace": "Capell\\DashboardReports",
+    "surfaces": ["admin"],
+    "dependencies": {
+        "requires": ["capell-app/admin", "capell-app/core"],
+        "supports": [],
+        "conflicts": []
+    },
+    "providers": {
+        "metadata": [],
+        "install": [],
+        "runtime": [
+            "Capell\\DashboardReports\\Providers\\DashboardReportsServiceProvider"
+        ],
+        "admin": ["Capell\\DashboardReports\\Providers\\AdminServiceProvider"],
+        "frontend": []
+    },
+    "contributes": [
+        {
+            "type": "dashboard-widget",
+            "class": "Capell\\DashboardReports\\Manifest\\DashboardReportsDashboardFilamentWidgetsContribution",
+            "dashboard": "main",
+            "widgetClasses": [
+                "Capell\\DashboardReports\\Filament\\Widgets\\PublishingTrendChartFilamentWidget",
+                "Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget"
+            ],
+            "settingsContributor": "Capell\\DashboardReports\\Filament\\Settings\\Contributors\\DashboardReportsDashboardSettingsContributor"
+        }
+    ],
+    "database": {
+        "migrations": false,
+        "settings": false,
+        "requiredTables": []
+    },
+    "commands": {
+        "install": null,
+        "setup": null,
+        "demo": null,
+        "doctor": null,
+        "export": "capell:dashboard-reports:export",
+        "digest": "capell:dashboard-reports:send-digest"
+    },
+    "settings": [],
+    "permissions": [],
+    "capabilities": [
+        "dashboard-reports",
+        "dashboard-reports-admin",
+        "dashboard-report-digests",
+        "dashboard-report-widget-registry"
+    ],
+    "security": {
+        "riskTier": "low",
+        "publicSurface": {
+            "routeNames": [],
+            "auth": "none",
+            "csrfExemptRoutes": [],
+            "signedRoutes": [],
+            "tokenizedRoutes": [],
+            "webhookRoutes": [],
+            "throttledRoutes": []
+        },
+        "sensitiveData": {
+            "encryptedFields": [],
+            "hashedTokenFields": [],
+            "redactedOutputClasses": [],
+            "plaintextJustifications": []
+        },
+        "publicOutput": {
+            "cacheSafe": true,
+            "forbidAuthoringSurface": true,
+            "forbidSecrets": true,
+            "forbidPublicBladeQueries": true
+        },
+        "externalHttpClients": {
+            "requiresTimeouts": false,
+            "requiresSecretRedaction": false,
+            "clients": []
+        },
+        "adminSurface": {
+            "authorization": "panel-auth",
+            "permissions": []
+        }
+    },
+    "performance": {
+        "frontendRenderBudgetMs": 0,
+        "adminQueryBudget": 40,
+        "cacheTags": [],
+        "cacheSafety": {
+            "cacheable": false,
+            "variesBy": [],
+            "sensitiveOutput": false,
+            "invalidationSources": [],
+            "queueInvalidation": false
+        }
+    },
+    "healthChecks": [
+        {
+            "key": "dashboard-reports.package-health",
+            "label": "Dashboard Reports package install state, providers, widgets, settings, and page-list filters are discoverable by Diagnostics.",
+            "class": "Capell\\DashboardReports\\Health\\DashboardReportsHealthCheck",
+            "severity": "critical",
+            "surface": "admin"
+        }
+    ],
+    "commercial": {
+        "proposedLicense": "paid",
+        "requestedCertification": "first-party",
+        "supportPolicy": "priority",
+        "privateDocsRequested": true
+    },
+    "marketplace": {
+        "summary": "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard — spot scheduled, expired, stale, and URL-less pages without opening a single resource.",
+        "screenshots": [
+            {
+                "path": "docs/assets/marketplace/extension-card.jpg",
+                "alt": "Dashboard Reports extension preview image",
+                "caption": "Dashboard Reports extension preview"
+            },
+            {
+                "path": "docs/screenshots/publishing-trend-dashboard-widget.png",
+                "alt": "Dashboard Reports publishing trend widget with published and scheduled page series",
+                "caption": "Publishing trend widget capture"
+            },
+            {
+                "path": "docs/screenshots/dashboard-report-settings.png",
+                "alt": "Dashboard Reports settings screen with widget visibility controls",
+                "caption": "Dashboard report settings capture"
+            }
+        ],
+        "categories": ["admin", "operations"]
+    },
+    "contributionTraceability": {
+        "deferredContributions": []
+    }
+}
