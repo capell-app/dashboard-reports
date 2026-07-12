@@ -2,7 +2,7 @@
 
 <!-- prettier-ignore-start -->
 
-## What This Extension Adds
+## What This Plugin Adds
 
 Dashboard Reports is an **Available**, **No schema impact** Capell package in the **Capell Operations** product group. It ships as `capell-app/dashboard-reports` and extends these surfaces: admin.
 
@@ -29,8 +29,12 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
+![Publishing trend dashboard widget](docs/screenshots/publishing-trend-dashboard-widget.png)
+
+![Dashboard report visibility settings](docs/screenshots/dashboard-report-settings.png)
+
 - Publishing trend dashboard widget (admin, required).
-- Content health dashboard widget (admin, required).
+- Content health dashboard widget (admin, optional).
 - Dashboard report visibility settings (admin, required).
 
 ## Technical Shape
