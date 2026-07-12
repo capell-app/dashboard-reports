@@ -36,8 +36,8 @@
             "url": "/screenshot-fixtures/dashboard-reports/dashboard",
             "waitFor": ".health",
             "colorSchemes": ["light"],
-            "required": true,
-            "notes": "Capture on the main admin dashboard with at least one scheduled, expired, URL-less, or stale page so canView() keeps the widget visible.",
+            "required": false,
+            "notes": "Optional Beta evidence target. The current file duplicates the publishing trend capture; replace it with an independently captured populated content-health widget before using it as release or Marketplace evidence.",
             "screenshotPath": "packages/dashboard-reports/docs/screenshots/content-health-dashboard-widget.png",
             "useCase": "An editor spots page health issues that need attention before the next publishing review."
         },
