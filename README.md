@@ -6,9 +6,11 @@
 
 Dashboard Reports is an **Available**, **No schema impact** Capell package in the **Capell Publishing** product group. It ships as `capell-app/dashboard-reports` and extends these surfaces: admin.
 
-Dashboard Reports surfaces editorial health and publishing momentum directly on the Capell admin dashboard, so owners and editors see what needs attention the moment they log in. The Content Health widget flags scheduled, expired, stale, and URL-less pages with one-click deep-links into the page list, while the Publishing Trend chart tracks published-vs-scheduled activity across any date window. All counts respect each user's site access, and report visibility is toggleable per dashboard. Built on testable Actions and typed Data objects so teams can extend the reporting layer instead of bolting on a bespoke analytics package.
+Dashboard Reports adds content health and publishing trend reports to the Capell admin dashboard, with CSV export and scheduled digest support.
 
-After install, admins get package-owned management or reporting surfaces inside Capell.
+Editors see page health and publishing activity when they open the dashboard, and site owners can control which report widgets are visible.
+
+Evidence: [`capell.json`](capell.json), [`src/Filament/Widgets/ContentHealthFilamentWidget.php`](src/Filament/Widgets/ContentHealthFilamentWidget.php), [`src/Filament/Widgets/PublishingTrendChartFilamentWidget.php`](src/Filament/Widgets/PublishingTrendChartFilamentWidget.php), [`src/Providers/DashboardReportsServiceProvider.php`](src/Providers/DashboardReportsServiceProvider.php), [`docs/overview.admin.md`](docs/overview.admin.md), [`docs/screenshots.json`](docs/screenshots.json), [`src/Filament/Settings/Contributors/DashboardReportsDashboardSettingsContributor.php`](src/Filament/Settings/Contributors/DashboardReportsDashboardSettingsContributor.php), [`tests/Feature/Filament/DashboardReportsDashboardFilamentWidgetsTest.php`](tests/Feature/Filament/DashboardReportsDashboardFilamentWidgetsTest.php).
 
 Status details:
 
@@ -21,9 +23,11 @@ Status details:
 
 ## Why It Matters
 
-**For developers:** The package gives developers package-owned service providers, Actions, Data objects, Filament classes, and Blade views instead of pushing this behaviour into core or application code.
+**For developers:** Report queries, settings resolution, and exports live in focused Actions and providers, leaving the widgets thin and testable.
 
-**For teams:** At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard - spot scheduled, expired, stale, and URL-less pages without opening a single resource.
+**For teams:** Teams can spot scheduled, expired, stale, or incomplete page records early and share the underlying data by export or digest.
+
+Evidence: [`src/Actions/Dashboard/BuildDefaultContentHealthAction.php`](src/Actions/Dashboard/BuildDefaultContentHealthAction.php), [`src/Actions/Dashboard/BuildPublishingTrendAction.php`](src/Actions/Dashboard/BuildPublishingTrendAction.php), [`src/Support/Dashboard/DashboardReportWidgetRegistry.php`](src/Support/Dashboard/DashboardReportWidgetRegistry.php), [`tests/Feature/Actions/Dashboard/BuildPublishingTrendActionTest.php`](tests/Feature/Actions/Dashboard/BuildPublishingTrendActionTest.php), [`docs/admin-guide.md`](docs/admin-guide.md), [`tests/Feature/Actions/Dashboard/BuildDefaultContentHealthActionTest.php`](tests/Feature/Actions/Dashboard/BuildDefaultContentHealthActionTest.php), [`tests/Feature/Actions/Dashboard/ExportDashboardReportCsvActionTest.php`](tests/Feature/Actions/Dashboard/ExportDashboardReportCsvActionTest.php), [`tests/Feature/Actions/Dashboard/SendDashboardReportDigestActionTest.php`](tests/Feature/Actions/Dashboard/SendDashboardReportDigestActionTest.php).
 
 ## Screens And Workflow
 
@@ -52,43 +56,46 @@ Screenshot contract: `docs/screenshots.json`.
 
 ## Data Model
 
-This package has no schema impact. It does not declare package-owned migrations or required tables.
-
-Docs gap: document extension points here if the package delegates persistence to a host package.
+This package has no schema impact. It extends Capell through `dashboard-widget` contributions instead of declaring package-owned tables.
 
 ## Install Impact
 
-- Admin navigation: adds package-owned Filament classes when registered.
+- Required packages: `capell-app/admin`, `capell-app/core`.
+- Admin navigation: no admin page or resource contribution is declared.
+- Admin/editor extensions: `dashboard-widget: DashboardReportsDashboardFilamentWidgetsContribution`.
 - Permissions: none declared in `capell.json`.
-- Public routes: none detected in package route files.
+- Public routes: none declared.
 - Database changes: no package migrations declared.
+- Config: `config/capell-dashboard-reports.php`.
 - Settings: no package settings declared.
-- Queues or schedules: none detected in standard package paths.
+- Queues or schedules: none declared.
 - Cache tags: none declared.
 - Commands: `capell:dashboard-reports:export`, `capell:dashboard-reports:send-digest`.
 
 ## Common Pitfalls
 
-- Verify the package is installed before expecting its provider, views, or extension contributions to run.
-- Keep `composer.json`, `composer.local.json`, `capell.json`, docs, screenshots, and tests aligned when the package surface changes.
+- Keep required Capell packages on compatible v4 releases: `capell-app/admin`, `capell-app/core`.
+- Review package configuration before production-like verification: `config/capell-dashboard-reports.php`.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
-| Background work does not run | Queue worker or scheduled command is not active | Check package jobs, commands, and host scheduler configuration | Start the queue or scheduler, then run the focused command or package test |
 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/dashboard-reports`.
-2. Run the required setup: no package migrations are declared; clear cached config and routes if the host app uses caches.
-3. Open the related Capell admin surface and verify Dashboard Reports appears.
+2. Review `config/capell-dashboard-reports.php` before enabling the package.
+3. Open the Publishing trend dashboard widget and confirm the admin workflow loads.
 
 ## Next Steps
 
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
+- [Admin guide](docs/admin-guide.md)
+- Configuration files: [`config/capell-dashboard-reports.php`](config/capell-dashboard-reports.php).
+- [Troubleshooting](#troubleshooting)
 - [Screenshot contract](docs/screenshots.json)
 - [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
