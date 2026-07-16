@@ -39,17 +39,13 @@ This guide is for the people who read the admin dashboard: owners and editors wh
 
 ![A site owner confirms the Dashboard Reports widgets can be enabled or hidden through dashboard settings.](screenshots/dashboard-report-settings.png)
 
-### How to export the numbers
+### How to request an export or digest
 
-1. From a report, choose to export.
-2. You get a file you can open in a spreadsheet, holding the underlying numbers behind the cards.
-3. The export includes columns such as **Bucket**, **Label**, **Count**, **Published pages**, **Scheduled pages**, and **Total**, so you have a record you can keep, share, or chart yourself.
+CSV exports and digest emails are provided through operational commands rather than dashboard buttons. Ask your developer to run or schedule them when needed.
 
-### How to understand the scheduled digest email
-
-1. If the digest is switched on, you receive an email with the subject **Dashboard Reports digest** on a regular schedule.
-2. It contains the same **Publishing trend** and **Content health** numbers you see on the dashboard.
-3. Use it as a reminder to check in without having to open the admin yourself. If the numbers look off, open the dashboard for the full picture.
+- An export can contain the underlying content-health or publishing-trend data for an authorised administrator's site scope.
+- A digest uses configured recipients and its requested reporting range; it is not enabled from the dashboard settings screen.
+- Review the dashboard first, then give your developer the report type, date range, and intended recipients or file destination.
 
 ## Rolling out Dashboard Reports (for owners)
 
@@ -63,8 +59,8 @@ This guide is for the people who read the admin dashboard: owners and editors wh
 | ---------------------------------------------- | ---------------------------------------- |
 | See how publishing activity is trending        | The **Publishing trend** card            |
 | Spot pages that need attention before a review | The **Content health** card              |
-| Get the numbers without opening the admin      | The **Dashboard Reports digest** email   |
-| Keep a record or build your own chart          | The CSV export of the underlying numbers |
+| Get the numbers without opening the admin      | A developer-scheduled **Dashboard Reports digest** |
+| Keep a record or build your own chart          | A developer-run CSV export of the report data |
 
 ### Keep it focused
 
@@ -81,9 +77,10 @@ This guide is for the people who read the admin dashboard: owners and editors wh
 
 | What you see                                | What it means                                                       | What to do                                                                                         |
 | ------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| A card is missing from the dashboard        | It has been turned off in settings                                  | Open the **Dashboard Reports** settings group and turn the card back on                            |
+| **Publishing trend** is missing from the dashboard | It is disabled in settings or unavailable to your role         | Open the **Dashboard Reports** settings group and turn it on; ask an administrator to check role access |
+| **Content health** is missing from the dashboard | It is disabled, unavailable to your role, or there are no current issues | Check its dashboard setting and role access; no card is shown when its issue count is zero |
 | **Content health** shows pages without URLs | Those pages have no public address yet                              | Filter the page list by **Content health**, open each page, and give it a URL                      |
 | **Stale pages** count keeps growing         | Pages have not been updated in a while                              | Filter for them, review the content, and refresh or retire each one                                |
 | A number on a card looks wrong              | The card counts a specific thing over the current reporting window  | Open the page list and use the **Content health** filter to see the exact pages behind the count   |
 | The **Published pages** line looks flat     | Little has gone live in this window, or work is still **Scheduled** | Check the **Scheduled pages** series to see what is queued to publish later                        |
-| No **Dashboard Reports digest** email       | The digest is switched off, or it is not yet due to send            | Confirm the digest is enabled; if it should have arrived, ask your developer to check the schedule |
+| No **Dashboard Reports digest** email       | No recipients or schedule may be configured, or the command has not run | Ask your developer to check the configured recipients and scheduled digest command |

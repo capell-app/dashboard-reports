@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\DashboardReports\Actions\Dashboard;
 
 use Capell\Admin\Data\Dashboard\ContentHealthIssueData;
+use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 use RuntimeException;
 
@@ -13,6 +14,7 @@ use RuntimeException;
  */
 final class ExportContentHealthCsvAction
 {
+    use AsFake;
     use AsObject;
 
     public function handle(int $staleDays = BuildDefaultContentHealthAction::DEFAULT_STALE_DAYS): string

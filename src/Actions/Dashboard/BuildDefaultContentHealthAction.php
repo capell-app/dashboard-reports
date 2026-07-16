@@ -12,6 +12,7 @@ use Capell\Admin\Support\SiteScope;
 use Capell\Core\Models\Page;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
+use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 use Spatie\LaravelData\DataCollection;
 use Throwable;
@@ -21,6 +22,7 @@ use Throwable;
  */
 final class BuildDefaultContentHealthAction
 {
+    use AsFake;
     use AsObject;
 
     public const int DEFAULT_STALE_DAYS = 90;

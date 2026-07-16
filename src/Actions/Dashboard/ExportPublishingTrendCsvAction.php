@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\DashboardReports\Actions\Dashboard;
 
 use Carbon\CarbonImmutable;
+use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 use RuntimeException;
 
@@ -13,6 +14,7 @@ use RuntimeException;
  */
 final class ExportPublishingTrendCsvAction
 {
+    use AsFake;
     use AsObject;
 
     public function handle(CarbonImmutable $rangeStart, CarbonImmutable $rangeEnd): string

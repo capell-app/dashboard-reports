@@ -11,6 +11,7 @@ use Capell\DashboardReports\Data\Dashboard\PublishingTrendPointData;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Expression;
+use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 
 /**
@@ -18,6 +19,7 @@ use Lorisleiva\Actions\Concerns\AsObject;
  */
 final class BuildPublishingTrendAction
 {
+    use AsFake;
     use AsObject;
 
     private const int BUCKET_COUNT = 7;
