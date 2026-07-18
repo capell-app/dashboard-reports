@@ -7,9 +7,11 @@ use Capell\Admin\Contracts\DashboardSettingsContributor;
 use Capell\Admin\Enums\DashboardEnum;
 use Capell\Admin\Facades\CapellAdmin;
 use Capell\Admin\Support\CapellAdminManager;
+use Capell\Admin\Support\Dashboard\DashboardFilamentWidgetRegistry;
 use Capell\Admin\Support\Dashboard\NullContentHealthDataProvider;
 use Capell\Core\Data\Diagnostics\DoctorCheckResultData;
 use Capell\Core\Facades\CapellCore;
+use Capell\Core\Support\Registries\AbstractKeyedRegistry;
 use Capell\DashboardReports\Filament\Settings\Contributors\DashboardReportsDashboardSettingsContributor;
 use Capell\DashboardReports\Filament\Widgets\ContentHealthFilamentWidget;
 use Capell\DashboardReports\Filament\Widgets\PublishingTrendChartFilamentWidget;
@@ -28,11 +30,17 @@ function dashboardReportsHealthSetMainDashboardFilamentWidgets(array $widgets): 
     $manager = CapellAdmin::getFacadeRoot();
     throw_unless($manager instanceof CapellAdminManager, RuntimeException::class);
 
-    $property = new ReflectionProperty($manager, 'filamentDashboardWidgets');
+    $registryProperty = new ReflectionProperty($manager, 'dashboardWidgetRegistry');
+    $registry = $registryProperty->getValue($manager);
+    throw_unless($registry instanceof DashboardFilamentWidgetRegistry, RuntimeException::class);
 
-    $property->setValue($manager, [
-        DashboardEnum::Main->value => $widgets,
-    ]);
+    $property = new ReflectionProperty(AbstractKeyedRegistry::class, 'items');
+
+    $property->setValue($registry, collect($widgets)
+        ->mapWithKeys(static fn (string $widget): array => [
+            DashboardEnum::Main->value . ':' . $widget => $widget,
+        ])
+        ->all());
 }
 
 function dashboardReportsHealthForgetTag(string $tag): void

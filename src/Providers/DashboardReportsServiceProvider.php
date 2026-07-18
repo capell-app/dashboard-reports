@@ -31,6 +31,8 @@ final class DashboardReportsServiceProvider extends AbstractPackageServiceProvid
 
     public function registeringPackage(): void
     {
+        parent::registeringPackage();
+
         $this->app->register(AdminServiceProvider::class);
     }
 
