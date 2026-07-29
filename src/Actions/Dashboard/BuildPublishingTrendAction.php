@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Capell\DashboardReports\Actions\Dashboard;
 
 use Capell\Admin\Support\SiteScope;
+use Capell\Core\Data\Database\SqlFragment;
 use Capell\Core\Models\Page;
 use Capell\DashboardReports\Data\Dashboard\PublishingTrendData;
 use Capell\DashboardReports\Data\Dashboard\PublishingTrendPointData;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Query\Expression;
 use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 
@@ -123,10 +123,8 @@ final class BuildPublishingTrendAction
             $bindings[] = $bucket['end']->format($dateFormat);
         }
 
-        $row = $query
-            ->select(new Expression(implode(', ', $selects)))
-            ->addBinding($bindings, 'select')
-            ->first();
+        (new SqlFragment(implode(', ', $selects), $bindings))->applySelect($query->getQuery());
+        $row = $query->first();
 
         $counts = [];
 

@@ -77,7 +77,7 @@ it('allows sibling packages to register dashboard report widgets without duplica
 });
 
 it('binds dashboard-dashboard_reports content health as the installed content health provider', function (): void {
-    expect(resolve(ContentHealthDataProvider::class))
+    expect(app()->get(ContentHealthDataProvider::class))
         ->toBeInstanceOf(DashboardReportsContentHealthDataProvider::class);
 });
 

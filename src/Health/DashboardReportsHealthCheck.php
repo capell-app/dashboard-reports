@@ -193,7 +193,7 @@ final class DashboardReportsHealthCheck implements ChecksExtensionHealth
                 }
 
                 foreach ($contributor->settingsKeys() as $setting) {
-                    $key = $setting['key'] ?? null;
+                    $key = $setting['key'];
 
                     if (is_string($key) && $key !== '') {
                         $registeredSettingsKeys[] = $key;
