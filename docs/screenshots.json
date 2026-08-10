@@ -56,6 +56,28 @@
             "notes": "Capture the shared dashboard settings screen after this package contributes the publishing trend and content health visibility keys.",
             "screenshotPath": "packages/dashboard-reports/docs/screenshots/dashboard-report-settings.png",
             "useCase": "A site owner confirms the Dashboard Reports widgets can be enabled or hidden through dashboard settings."
+        },
+        {
+            "id": "dashboard-reports-admin-sidebar-menu-open",
+            "title": "Publishing trend dashboard widget with admin sidebar menu open.",
+            "package": "dashboard-reports",
+            "surface": "admin",
+            "targetType": "admin-widget",
+            "target": "PublishingTrendChartFilamentWidget",
+            "scenario": "frontend-page",
+            "url": "/screenshot-fixtures/dashboard-reports/dashboard",
+            "waitFor": ".trend",
+            "colorSchemes": ["light"],
+            "required": false,
+            "notes": "Capture on the main admin dashboard with seeded published and scheduled page counts across the selected date window. Capture this same admin surface with the fully collapsible sidebar opened.",
+            "screenshotPath": "packages/dashboard-reports/docs/screenshots/dashboard-reports-admin-sidebar-menu-open.png",
+            "useCase": "An administrator checks whether publishing and scheduling activity changed during the current reporting window.",
+            "beforeWait": [
+                {
+                    "type": "click",
+                    "selector": ".fi-topbar-open-collapse-sidebar-btn"
+                }
+            ]
         }
     ]
 }
