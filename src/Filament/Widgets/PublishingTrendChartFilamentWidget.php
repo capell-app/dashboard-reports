@@ -11,13 +11,16 @@ use Capell\Admin\Filament\Concerns\HasLineChartOptions;
 use Capell\DashboardReports\Actions\Dashboard\BuildPublishingTrendAction;
 use Capell\DashboardReports\Data\Dashboard\PublishingTrendPointData;
 use Filament\Widgets\ChartWidget;
+use Illuminate\Support\Arr;
 use Override;
 
 final class PublishingTrendChartFilamentWidget extends ChartWidget implements CapellFilamentWidgetContract
 {
     use GatedByRoleAndSettings;
     use HasDashboardDateRange;
-    use HasLineChartOptions;
+    use HasLineChartOptions {
+        getOptions as private lineChartOptions;
+    }
 
     private const string PUBLISHED_BORDER_COLOR = 'rgb(var(--primary-600) / 1)';
 
@@ -43,6 +46,17 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
         return __('capell-dashboard-reports::dashboard.widget_publishing_trend');
     }
 
+    /** @return array<string, mixed> */
+    #[Override]
+    protected function getOptions(): array
+    {
+        $options = $this->lineChartOptions();
+        Arr::forget($options, ['scales.y.max', 'scales.y.ticks.stepSize']);
+        Arr::set($options, 'scales.y.ticks.precision', 0);
+
+        return $options;
+    }
+
     #[Override]
     protected function getData(): array
     {
@@ -59,7 +73,7 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
                     ),
                     'borderColor' => self::PUBLISHED_BORDER_COLOR,
                     'backgroundColor' => self::PUBLISHED_BACKGROUND_COLOR,
-                    'tension' => 0.35,
+                    'tension' => 0,
                 ],
                 [
                     'label' => __('capell-dashboard-reports::dashboard.chart_scheduled_pages'),
@@ -69,7 +83,7 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
                     ),
                     'borderColor' => self::SCHEDULED_BORDER_COLOR,
                     'backgroundColor' => self::SCHEDULED_BACKGROUND_COLOR,
-                    'tension' => 0.35,
+                    'tension' => 0,
                 ],
             ],
             'labels' => array_map(

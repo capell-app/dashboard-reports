@@ -10,8 +10,6 @@ Dashboard Reports adds content health and publishing trend reports to the Capell
 
 Editors see page health and publishing activity when they open the dashboard, and site owners can control which report widgets are visible.
 
-Evidence: [`capell.json`](capell.json), [`src/Filament/Widgets/ContentHealthFilamentWidget.php`](src/Filament/Widgets/ContentHealthFilamentWidget.php), [`src/Filament/Widgets/PublishingTrendChartFilamentWidget.php`](src/Filament/Widgets/PublishingTrendChartFilamentWidget.php), [`src/Providers/DashboardReportsServiceProvider.php`](src/Providers/DashboardReportsServiceProvider.php), [`docs/overview.admin.md`](docs/overview.admin.md), [`docs/screenshots.json`](docs/screenshots.json), [`src/Filament/Settings/Contributors/DashboardReportsDashboardSettingsContributor.php`](src/Filament/Settings/Contributors/DashboardReportsDashboardSettingsContributor.php), [`tests/Feature/Filament/DashboardReportsDashboardFilamentWidgetsTest.php`](tests/Feature/Filament/DashboardReportsDashboardFilamentWidgetsTest.php).
-
 Status details:
 
 - Status: Available
@@ -26,8 +24,6 @@ Status details:
 **For developers:** Report queries, settings resolution, and exports live in focused Actions and providers, leaving the widgets thin and testable.
 
 **For teams:** Teams can spot scheduled, expired, stale, or incomplete page records early and share the underlying data by export or digest.
-
-Evidence: [`src/Actions/Dashboard/BuildDefaultContentHealthAction.php`](src/Actions/Dashboard/BuildDefaultContentHealthAction.php), [`src/Actions/Dashboard/BuildPublishingTrendAction.php`](src/Actions/Dashboard/BuildPublishingTrendAction.php), [`src/Support/Dashboard/DashboardReportWidgetRegistry.php`](src/Support/Dashboard/DashboardReportWidgetRegistry.php), [`tests/Feature/Actions/Dashboard/BuildPublishingTrendActionTest.php`](tests/Feature/Actions/Dashboard/BuildPublishingTrendActionTest.php), [`docs/admin-guide.md`](docs/admin-guide.md), [`tests/Feature/Actions/Dashboard/BuildDefaultContentHealthActionTest.php`](tests/Feature/Actions/Dashboard/BuildDefaultContentHealthActionTest.php), [`tests/Feature/Actions/Dashboard/ExportDashboardReportCsvActionTest.php`](tests/Feature/Actions/Dashboard/ExportDashboardReportCsvActionTest.php), [`tests/Feature/Actions/Dashboard/SendDashboardReportDigestActionTest.php`](tests/Feature/Actions/Dashboard/SendDashboardReportDigestActionTest.php).
 
 ## Screens And Workflow
 
@@ -129,7 +125,7 @@ This package has no schema impact. It extends Capell through `dashboard-widget` 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/dashboard-reports`.
-2. Open the package admin surface at `/screenshot-fixtures/dashboard-reports/dashboard` and confirm Dashboard Reports is available.
+2. Open the package admin surface at `/admin/settings` and confirm Dashboard Reports is available.
 
 ## Next Steps
 
@@ -143,6 +139,5 @@ This package has no schema impact. It extends Capell through `dashboard-widget` 
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Focused tests: `vendor/bin/pest packages/dashboard-reports/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->

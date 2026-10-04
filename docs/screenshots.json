@@ -16,14 +16,31 @@
             "surface": "admin",
             "targetType": "admin-widget",
             "target": "PublishingTrendChartFilamentWidget",
-            "scenario": "frontend-page",
-            "url": "/screenshot-fixtures/dashboard-reports/widgets/publishing-trend",
-            "waitFor": ".fi-wi-chart canvas",
+            "scenario": "admin-index",
+            "url": "/admin",
+            "waitFor": ".fi-wi-chart:has-text(\"Publishing trend\") canvas",
             "colorSchemes": ["light"],
             "required": true,
-            "notes": "Render only the real package Livewire widget in the authenticated Filament fixture layout. Use seeded publishing and content-health data; the former combined HTML dashboard is not widget evidence.",
+            "notes": "Capture the installed dashboard widget inside the real admin panel, after its lazy content has loaded.",
             "screenshotPath": "packages/dashboard-reports/docs/screenshots/publishing-trend-dashboard-widget.png",
-            "useCase": "An administrator checks whether publishing and scheduling activity changed during the current reporting window."
+            "useCase": "An administrator checks whether publishing and scheduling activity changed during the current reporting window.",
+            "beforeWait": [
+                {
+                    "type": "scrollIntoView",
+                    "selector": ".fi-section:not(.fi-collapsed) [wire\\:snapshot*=\"publishing-trend-chart-filament-widget\"]",
+                    "block": "start"
+                },
+                {
+                    "type": "waitFor",
+                    "selector": ".fi-wi-chart:has-text(\"Publishing trend\") canvas"
+                },
+                {
+                    "type": "scrollIntoView",
+                    "selector": ".fi-wi-chart:has-text(\"Publishing trend\")",
+                    "block": "start"
+                }
+            ],
+            "chartReady": ".fi-wi-chart:has-text(\"Publishing trend\") canvas"
         },
         {
             "id": "content-health-dashboard-widget",
@@ -32,14 +49,30 @@
             "surface": "admin",
             "targetType": "admin-widget",
             "target": "ContentHealthFilamentWidget",
-            "scenario": "frontend-page",
-            "url": "/screenshot-fixtures/dashboard-reports/widgets/content-health",
+            "scenario": "admin-index",
+            "url": "/admin",
             "waitFor": ".capell-dashboard-reports-content-health",
             "colorSchemes": ["light"],
             "required": false,
-            "notes": "Render only the real package Livewire widget in the authenticated Filament fixture layout. Use seeded publishing and content-health data; the former combined HTML dashboard is not widget evidence.",
+            "notes": "Capture the installed dashboard widget inside the real admin panel, after its lazy content has loaded.",
             "screenshotPath": "packages/dashboard-reports/docs/screenshots/content-health-dashboard-widget.png",
-            "useCase": "An editor spots page health issues that need attention before the next publishing review."
+            "useCase": "An editor spots page health issues that need attention before the next publishing review.",
+            "beforeWait": [
+                {
+                    "type": "scrollIntoView",
+                    "selector": ".fi-section:not(.fi-collapsed) [wire\\:snapshot*=\"content-health-filament-widget\"]",
+                    "block": "start"
+                },
+                {
+                    "type": "waitFor",
+                    "selector": ".capell-dashboard-reports-content-health"
+                },
+                {
+                    "type": "scrollIntoView",
+                    "selector": ".capell-dashboard-reports-content-health",
+                    "block": "start"
+                }
+            ]
         },
         {
             "id": "dashboard-report-settings",
@@ -48,14 +81,20 @@
             "surface": "admin",
             "targetType": "admin-settings-contributor",
             "target": "DashboardReportsDashboardSettingsContributor",
-            "scenario": "frontend-page",
-            "url": "/screenshot-fixtures/dashboard-reports/settings",
-            "waitFor": ".settings",
+            "scenario": "admin-index",
+            "url": "/admin/settings",
+            "waitFor": ".fi-fo-repeater:has-text(\"Publishing trend\")",
             "colorSchemes": ["light"],
             "required": true,
-            "notes": "Capture the shared dashboard settings screen after this package contributes the publishing trend and content health visibility keys.",
+            "notes": "Capture the real installed Filament surface after the manifest fixture commands prepare its data and widget settings.",
             "screenshotPath": "packages/dashboard-reports/docs/screenshots/dashboard-report-settings.png",
-            "useCase": "A site owner confirms the Dashboard Reports widgets can be enabled or hidden through dashboard settings."
+            "useCase": "A site owner confirms the Dashboard Reports widgets can be enabled or hidden through dashboard settings.",
+            "beforeWait": [
+                {
+                    "type": "click",
+                    "selector": ".fi-tabs-item:has-text(\"Dashboard\")"
+                }
+            ]
         },
         {
             "id": "dashboard-reports-admin-sidebar-menu-open",
@@ -64,20 +103,42 @@
             "surface": "admin",
             "targetType": "admin-widget",
             "target": "PublishingTrendChartFilamentWidget",
-            "scenario": "frontend-page",
-            "url": "/screenshot-fixtures/dashboard-reports/dashboard",
-            "waitFor": ".trend",
+            "scenario": "admin-index",
+            "url": "/admin",
+            "waitFor": ".fi-wi-chart:has-text(\"Publishing trend\") canvas",
             "colorSchemes": ["light"],
             "required": false,
-            "notes": "Capture on the main admin dashboard with seeded published and scheduled page counts across the selected date window. Capture this same admin surface with the fully collapsible sidebar opened.",
+            "notes": "Capture the real installed Filament surface after the manifest fixture commands prepare its data and widget settings.",
             "screenshotPath": "packages/dashboard-reports/docs/screenshots/dashboard-reports-admin-sidebar-menu-open.png",
             "useCase": "An administrator checks whether publishing and scheduling activity changed during the current reporting window.",
             "beforeWait": [
                 {
                     "type": "click",
                     "selector": ".fi-topbar-open-collapse-sidebar-btn"
+                },
+                {
+                    "type": "waitFor",
+                    "selector": ".fi-sidebar.fi-sidebar-open"
+                },
+                {
+                    "type": "scrollIntoView",
+                    "selector": ".fi-section:not(.fi-collapsed) [wire\\:snapshot*=\"publishing-trend-chart-filament-widget\"]",
+                    "block": "start"
+                },
+                {
+                    "type": "waitFor",
+                    "selector": ".fi-wi-chart:has-text(\"Publishing trend\") canvas"
+                },
+                {
+                    "type": "scrollIntoView",
+                    "selector": ".fi-wi-chart:has-text(\"Publishing trend\")",
+                    "block": "start"
                 }
-            ]
+            ],
+            "chartReady": ".fi-wi-chart:has-text(\"Publishing trend\") canvas"
         }
+    ],
+    "fixtureCommands": [
+        "capell:screenshot-dashboard-widgets --widget=publishing_trend --widget=content_health"
     ]
 }
