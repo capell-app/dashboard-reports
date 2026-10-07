@@ -9,31 +9,31 @@ use Capell\Admin\Contracts\DashboardSettingsContributor;
 use Capell\Admin\Contracts\Extenders\PageTableExtender;
 use Capell\Admin\Facades\CapellAdmin;
 use Capell\Admin\Support\Dashboard\NullContentHealthDataProvider;
-use Capell\Core\Facades\CapellCore;
+use Capell\Core\Support\Packages\RegistersInstalledRuntime;
 use Capell\DashboardReports\Filament\Extenders\DashboardReportsPageTableExtender;
 use Capell\DashboardReports\Filament\Settings\Contributors\DashboardReportsDashboardSettingsContributor;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsContentHealthDataProvider;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportWidgetRegistry;
 use Illuminate\Support\ServiceProvider;
+use Override;
 
 final class AdminServiceProvider extends ServiceProvider
 {
-    public function boot(): void
-    {
-        if (! $this->isPackageInstalled()) {
-            return;
-        }
+    use RegistersInstalledRuntime;
 
+    #[Override]
+    public function register(): void
+    {
+        $this->registerInstalledRuntime(DashboardReportsServiceProvider::$packageName, 'admin');
+    }
+
+    protected function bootInstalledRuntime(): void
+    {
         $this
             ->registerDashboardDataProviders()
             ->registerPageTableExtender()
             ->registerDashboardSettingsContributor()
             ->registerDashboardFilamentWidgets();
-    }
-
-    private function isPackageInstalled(): bool
-    {
-        return CapellCore::isPackageInstalled(DashboardReportsServiceProvider::$packageName);
     }
 
     private function registerDashboardDataProviders(): self
@@ -70,7 +70,7 @@ final class AdminServiceProvider extends ServiceProvider
 
     private function registerDashboardFilamentWidgets(): self
     {
-        app(DashboardReportWidgetRegistry::class)
+        resolve(DashboardReportWidgetRegistry::class)
             ->registrations()
             ->each(function (array $registration): void {
                 CapellAdmin::registerDashboardFilamentWidget($registration['widget'], ...$registration['dashboards']);

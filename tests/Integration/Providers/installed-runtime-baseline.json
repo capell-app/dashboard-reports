@@ -1,0 +1,55 @@
+{
+    "version": 3,
+    "package": "dashboard-reports",
+    "scenarios": {
+        "default": {
+            "source": {
+                "ref": "origin/main",
+                "commit": "646068b2d21e233ea517c342d62bc0eca1762192",
+                "providers": {
+                    "Providers/AdminServiceProvider.php": "8f8d6d1189c543749ebf706129d58aac15580ad7ffa9445e55dd46e7d3a76d74",
+                    "Providers/DashboardReportsServiceProvider.php": "3bdfff42b6e71803c2647d86e4a40004bcb712b8471fba4f3d9753dbc642e1d7"
+                }
+            },
+            "disabledContributions": [],
+            "surfaces": {
+                "routes": [],
+                "livewire": [],
+                "filament": [],
+                "listeners": [],
+                "gates": [],
+                "policies": [],
+                "commands": [
+                    "capell:dashboard-reports:export",
+                    "capell:dashboard-reports:send-digest"
+                ],
+                "view-namespaces": ["capell-dashboard-reports"],
+                "config-keys": [
+                    "capell-dashboard-reports",
+                    "capell-dashboard-reports.digest_recipients",
+                    "capell-dashboard-reports.stale_page_threshold_days"
+                ],
+                "migrations": []
+            },
+            "uninstalledSurfaces": {
+                "routes": [],
+                "livewire": [],
+                "filament": [],
+                "listeners": [],
+                "gates": [],
+                "policies": [],
+                "commands": [
+                    "capell:dashboard-reports:export",
+                    "capell:dashboard-reports:send-digest"
+                ],
+                "view-namespaces": ["capell-dashboard-reports"],
+                "config-keys": [
+                    "capell-dashboard-reports",
+                    "capell-dashboard-reports.digest_recipients",
+                    "capell-dashboard-reports.stale_page_threshold_days"
+                ],
+                "migrations": []
+            }
+        }
+    }
+}
