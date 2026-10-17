@@ -11,10 +11,15 @@ use Capell\DashboardReports\Health\DashboardReportsHealthCheck;
 use Capell\DashboardReports\Providers\DashboardReportsServiceProvider;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsSettingsResolver;
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
+use Capell\Tests\Support\Concerns\CreatesAdminUser;
 use Carbon\CarbonImmutable;
+use Dom\HTMLDocument;
+use Dom\XPath;
+use Livewire\Livewire;
 use Spatie\LaravelPackageTools\Package;
+use Spatie\Permission\Models\Role;
 
-uses(DashboardReportsTestCase::class);
+uses(DashboardReportsTestCase::class, CreatesAdminUser::class);
 
 it('declares package configuration and health compatibility', function (): void {
     $package = new Package;
@@ -30,16 +35,17 @@ it('declares package configuration and health compatibility', function (): void 
 
 it('builds publishing trend widget chart datasets from action data', function (): void {
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-05-03 12:00:00'));
+    $role = config('capell.roles.super_admin', 'super_admin');
+    assert(is_string($role));
+    Role::findOrCreate($role);
+    $this->actingAsAdmin();
 
     Page::factory()->published(CarbonImmutable::parse('2026-05-01 09:00:00'))->create();
     Page::factory()->pending()->create([
-        'visible_from' => CarbonImmutable::parse('2026-05-04 09:00:00'),
+        'visible_from' => CarbonImmutable::parse('2026-05-03 18:00:00'),
     ]);
 
-    $widget = new PublishingTrendChartFilamentWidget;
-    $data = (new ReflectionMethod($widget, 'getData'))->invoke($widget);
-
-    throw_unless(is_array($data), RuntimeException::class, 'Publishing trend chart data must be an array.');
+    $data = publishingTrendCoverageRenderedPayload('cachedData');
 
     $chartData = dashboardReportsChartData($data);
     $datasets = dashboardReportsChartDatasets($chartData);
@@ -57,7 +63,9 @@ it('builds publishing trend widget chart datasets from action data', function ()
         ->and($scheduledDataset['backgroundColor'] ?? null)->toBe('rgb(var(--warning-500) / 0.12)')
         ->and($publishedDataset['data'] ?? [])->toHaveCount(7)
         ->and($scheduledDataset['data'] ?? [])->toHaveCount(7)
-        ->and($labels)->toHaveCount(7);
+        ->and($labels)->toHaveCount(7)
+        ->and($publishedDataset['data'] ?? [])->toBe([0, 0, 0, 0, 1, 0, 0])
+        ->and($scheduledDataset['data'] ?? [])->toBe([0, 0, 0, 0, 0, 0, 1]);
 });
 
 /**
@@ -127,3 +135,24 @@ it('labels content health page-table filter options from an enum', function (): 
             'days' => $settings->stalePageThresholdDays,
         ]));
 });
+
+/** @return array<array-key, mixed> */
+function publishingTrendCoverageRenderedPayload(string $name): array
+{
+    $html = Livewire::test(PublishingTrendChartFilamentWidget::class)->html();
+    $dom = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+
+    $attributes = new XPath($dom)->query('//*[@x-data]/@x-data');
+    foreach ($attributes as $attribute) {
+        if (preg_match('/' . preg_quote($name, '/') . ": JSON\\.parse\\('([^']*)'\\)/", $attribute->nodeValue ?? '', $matches) !== 1) {
+            continue;
+        }
+        $json = json_decode('"' . $matches[1] . '"', true, flags: JSON_THROW_ON_ERROR);
+        assert(is_string($json));
+        $payload = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
+        assert(is_array($payload));
+
+        return $payload;
+    }
+    throw new RuntimeException('The rendered chart payload was missing: ' . $name);
+}

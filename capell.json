@@ -122,7 +122,7 @@
         "privateDocsRequested": true
     },
     "marketplace": {
-        "summary": "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard — spot scheduled, expired, stale, and URL-less pages without opening a single resource.",
+        "summary": "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard: spot scheduled, expired, stale, and URL-less pages without opening a single resource.",
         "screenshots": [
             {
                 "path": "docs/assets/marketplace/extension-card.jpg",

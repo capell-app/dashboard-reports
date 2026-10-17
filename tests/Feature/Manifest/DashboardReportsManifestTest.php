@@ -76,7 +76,7 @@ it('keeps marketplace and package descriptions focused on shipped dashboard repo
     $packageTranslations = require $packagePath . '/resources/lang/en/package.php';
     $docsIndex = File::get($packagePath . '/docs/README.md');
 
-    $expectedSummary = "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard \u{2014} spot scheduled, expired, stale, and URL-less pages without opening a single resource.";
+    $expectedSummary = 'At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard: spot scheduled, expired, stale, and URL-less pages without opening a single resource.';
     $expectedPackageDescription = 'Content-health and publishing-activity widgets for Capell admin dashboards.';
     $expectedDocsDescription = 'Dashboard Reports provides content-health and publishing-activity widgets for Capell admin dashboards.';
 

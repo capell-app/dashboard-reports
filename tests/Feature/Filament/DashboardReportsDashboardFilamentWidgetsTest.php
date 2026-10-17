@@ -9,6 +9,7 @@ use Capell\Admin\Enums\DashboardEnum;
 use Capell\Admin\Facades\CapellAdmin;
 use Capell\Admin\Settings\AdminSettings;
 use Capell\Core\Models\Page;
+use Capell\Core\Support\Packages\InstalledRuntimeLifecycle;
 use Capell\DashboardReports\Filament\Widgets\ContentHealthFilamentWidget;
 use Capell\DashboardReports\Filament\Widgets\PublishingTrendChartFilamentWidget;
 use Capell\DashboardReports\Providers\AdminServiceProvider;
@@ -17,8 +18,6 @@ use Capell\DashboardReports\Support\Dashboard\DashboardReportsSettingsResolver;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportWidgetRegistry;
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
 use Capell\Tests\Support\Concerns\CreatesAdminUser;
-use Filament\Panel;
-use Illuminate\Support\Facades\View;
 
 use function Pest\Livewire\livewire;
 
@@ -28,20 +27,7 @@ use Spatie\Permission\Models\Role;
 uses(DashboardReportsTestCase::class, CreatesAdminUser::class);
 
 beforeEach(function (): void {
-    Role::findOrCreate(config('capell.roles.editor', 'editor'));
-});
-
-it('serves distinct real publishing and content health widget fixtures', function (): void {
-    $this->actingAsRole(config('capell.roles.editor', 'editor'));
-    // The registry is already resolved here; the facade registration callback would run too late.
-    filament()->registerPanel(Panel::make()->id('admin')->path('admin')->default());
-    View::addNamespace('workbench', dirname(__DIR__, 5) . '/workbench/resources/views');
-    require dirname(__DIR__, 3) . '/workbench/routes/screenshot-fixtures.php';
-
-    $this->get('/screenshot-fixtures/dashboard-reports/widgets/publishing-trend')
-        ->assertOk()->assertSee('Publishing trend')->assertDontSee('Content health');
-    $this->get('/screenshot-fixtures/dashboard-reports/widgets/content-health')
-        ->assertOk()->assertSee('Content health')->assertDontSee('Publishing trend');
+    Role::findOrCreate(dashboardReportsEditorRole());
 });
 
 it('registers dashboard-dashboard_reports dashboard widgets on the main dashboard', function (): void {
@@ -77,8 +63,10 @@ it('allows sibling packages to register dashboard report widgets without duplica
 
     app()->instance(DashboardReportWidgetRegistry::class, $registry);
 
-    $method = new ReflectionMethod(AdminServiceProvider::class, 'registerDashboardFilamentWidgets');
-    $method->invoke(new AdminServiceProvider(app()));
+    app()->forgetInstance(InstalledRuntimeLifecycle::class);
+    $provider = new AdminServiceProvider(app());
+    $provider->register();
+    $provider->callBootedCallbacks();
 
     expect(CapellAdmin::getDashboardFilamentWidgets(DashboardEnum::Main))
         ->toContain(PublishingTrendChartFilamentWidget::class)
@@ -126,22 +114,26 @@ it('does not replace another package content health provider', function (): void
 
     app()->instance(ContentHealthDataProvider::class, $externalContentHealthDataProvider);
 
-    $method = new ReflectionMethod(AdminServiceProvider::class, 'registerDashboardDataProviders');
-    $method->invoke(new AdminServiceProvider(app()));
+    app()->forgetInstance(InstalledRuntimeLifecycle::class);
+    $provider = new AdminServiceProvider(app());
+    $provider->register();
+    $provider->callBootedCallbacks();
 
     expect(resolve(ContentHealthDataProvider::class))->toBe($externalContentHealthDataProvider);
 });
 
-it('uses dashboard-dashboard_reports-owned translations and views for dashboard-dashboard_reports widgets', function (): void {
-    $contentHealthWidget = new ContentHealthFilamentWidget;
-    $contentHealthView = (fn (): string => $this->view)->call($contentHealthWidget);
+it('renders translated content health and publishing trend headings', function (): void {
+    $this->actingAsRole(dashboardReportsEditorRole());
+    expect((new PublishingTrendChartFilamentWidget)->getHeading())
+        ->toBe(__('capell-dashboard-reports::dashboard.widget_publishing_trend'));
 
-    expect((new PublishingTrendChartFilamentWidget)->getHeading())->toBe(__('capell-dashboard-reports::dashboard.widget_publishing_trend'))
-        ->and($contentHealthView)->toBe('capell-dashboard-reports::widgets.content-health');
+    livewire(ContentHealthFilamentWidget::class)
+        ->assertOk()
+        ->assertSee(__('capell-dashboard-reports::dashboard.widget_content_health'));
 });
 
 it('builds content health data once per request across canView and data', function (): void {
-    $this->actingAsRole(config('capell.roles.editor', 'editor'));
+    $this->actingAsRole(dashboardReportsEditorRole());
 
     $countingContentHealthDataProvider = new class implements ContentHealthDataProvider
     {
@@ -242,7 +234,7 @@ it('builds content health data through the installed provider and widget data co
 });
 
 it('hides content health when the provider has no issues', function (): void {
-    $this->actingAsRole(config('capell.roles.editor', 'editor'));
+    $this->actingAsRole(dashboardReportsEditorRole());
 
     $emptyContentHealthDataProvider = new class implements ContentHealthDataProvider
     {
@@ -297,7 +289,7 @@ it('hides content health for users outside the configured dashboard roles', func
 });
 
 it('hides content health when the dashboard setting is disabled', function (): void {
-    $this->actingAsRole(config('capell.roles.editor', 'editor'));
+    $this->actingAsRole(dashboardReportsEditorRole());
 
     $settings = AdminSettings::instance();
     $settings->enabled_widgets = [

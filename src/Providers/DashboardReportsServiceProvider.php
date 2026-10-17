@@ -8,6 +8,7 @@ use Capell\Core\Support\Packages\AbstractPackageServiceProvider;
 use Capell\DashboardReports\Console\Commands\ExportDashboardReportCommand;
 use Capell\DashboardReports\Console\Commands\SendDashboardReportDigestCommand;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportWidgetRegistry;
+use Override;
 use Spatie\LaravelPackageTools\Package;
 
 final class DashboardReportsServiceProvider extends AbstractPackageServiceProvider
@@ -16,6 +17,7 @@ final class DashboardReportsServiceProvider extends AbstractPackageServiceProvid
 
     public static string $packageName = 'capell-app/dashboard-reports';
 
+    #[Override]
     public function configurePackage(Package $package): void
     {
         $package
@@ -29,6 +31,7 @@ final class DashboardReportsServiceProvider extends AbstractPackageServiceProvid
             ]);
     }
 
+    #[Override]
     public function registeringPackage(): void
     {
         parent::registeringPackage();
@@ -36,8 +39,13 @@ final class DashboardReportsServiceProvider extends AbstractPackageServiceProvid
         $this->app->register(AdminServiceProvider::class);
     }
 
+    #[Override]
     public function packageRegistered(): void
     {
         $this->app->singleton(DashboardReportWidgetRegistry::class);
     }
+
+    // Enrol the main provider for late enable; its bootstrap plumbing stays available before installation.
+    #[Override]
+    protected function bootInstalledRuntime(): void {}
 }
