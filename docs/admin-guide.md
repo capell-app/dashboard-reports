@@ -16,7 +16,7 @@ This guide is for the people who read the admin dashboard: owners and editors wh
 ### How to read the Content health card
 
 1. On the admin dashboard, find the **Content health** card.
-2. It lists pages that may need attention, grouped by issue: **Expired pages**, **Pages without URLs**, **Scheduled pages**, and **Stale pages**.
+2. It lists pages that may need attention, grouped by issue: **Expired pages**, **Pages without URLs**, **Scheduled pages**, and **Stale pages (not updated in {days} days)**.
 3. Each issue shows how many pages it affects. A count of zero means nothing to do for that issue.
 4. Use this card as your daily or weekly check before a publishing review.
 
@@ -24,7 +24,7 @@ This guide is for the people who read the admin dashboard: owners and editors wh
 
 ### How to act on content health issues
 
-1. On the **Content health** card, note which issue has a count above zero, for example **Expired pages** or **Stale pages**.
+1. On the **Content health** card, note which issue has a count above zero, for example **Expired pages** or **Stale pages (not updated in {days} days)**.
 2. Go to your page list.
 3. Use the **Content health** filter at the top of the list to show only the pages flagged for that issue.
 4. Open each flagged page and fix what it needs: give a page without a URL a proper address, refresh a stale page, or review an expired one.
@@ -51,7 +51,7 @@ CSV exports and digest emails are provided through operational commands rather t
 
 ### Turn on first
 
-- **Content health.** This is the card that tells you when something needs fixing. Start here so your team gets in the habit of clearing flagged pages.
+- Content health. This is the card that tells you when something needs fixing. Start here so your team gets in the habit of clearing flagged pages.
 
 ### Add when needed
 
@@ -75,12 +75,12 @@ CSV exports and digest emails are provided through operational commands rather t
 
 ## Troubleshooting
 
-| What you see                                       | What it means                                                            | What to do                                                                                              |
-| -------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| **Publishing trend** is missing from the dashboard | It is disabled in settings or unavailable to your role                   | Open the **Dashboard Reports** settings group and turn it on; ask an administrator to check role access |
-| **Content health** is missing from the dashboard   | It is disabled, unavailable to your role, or there are no current issues | Check its dashboard setting and role access; no card is shown when its issue count is zero              |
-| **Content health** shows pages without URLs        | Those pages have no public address yet                                   | Filter the page list by **Content health**, open each page, and give it a URL                           |
-| **Stale pages** count keeps growing                | Pages have not been updated in a while                                   | Filter for them, review the content, and refresh or retire each one                                     |
-| A number on a card looks wrong                     | The card counts a specific thing over the current reporting window       | Open the page list and use the **Content health** filter to see the exact pages behind the count        |
-| The **Published pages** line looks flat            | Little has gone live in this window, or work is still **Scheduled**      | Check the **Scheduled pages** series to see what is queued to publish later                             |
-| No **Dashboard Reports digest** email              | No recipients or schedule may be configured, or the command has not run  | Ask your developer to check the configured recipients and scheduled digest command                      |
+| What you see                                                     | What it means                                                            | What to do                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| **Publishing trend** is missing from the dashboard               | It is disabled in settings or unavailable to your role                   | Open the **Dashboard Reports** settings group and turn it on; ask an administrator to check role access |
+| **Content health** is missing from the dashboard                 | It is disabled, unavailable to your role, or there are no current issues | Check its dashboard setting and role access; no card is shown when its issue count is zero              |
+| **Content health** shows pages without URLs                      | Those pages have no public address yet                                   | Filter the page list by **Content health**, open each page, and give it a URL                           |
+| **Stale pages (not updated in {days} days)** count keeps growing | Pages have not been updated in a while                                   | Filter for them, review the content, and refresh or retire each one                                     |
+| A number on a card looks wrong                                   | The card counts a specific thing over the current reporting window       | Open the page list and use the **Content health** filter to see the exact pages behind the count        |
+| The **Published pages** line looks flat                          | Little has gone live in this window, or work is still **Scheduled**      | Check the **Scheduled pages** series to see what is queued to publish later                             |
+| No **Dashboard Reports digest** email                            | No recipients or schedule may be configured, or the command has not run  | Ask your developer to check the configured recipients and scheduled digest command                      |

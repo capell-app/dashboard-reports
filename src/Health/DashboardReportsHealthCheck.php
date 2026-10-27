@@ -80,6 +80,7 @@ final class DashboardReportsHealthCheck implements ChecksExtensionHealth
             remediation: $installed
                 ? null
                 : $this->translation('capell-dashboard-reports::dashboard.health_package_installed_remediation'),
+            id: 'legacy.dashboard.reports.installation',
         );
     }
 
@@ -96,6 +97,7 @@ final class DashboardReportsHealthCheck implements ChecksExtensionHealth
             remediation: $providerAvailable
                 ? null
                 : $this->translation('capell-dashboard-reports::dashboard.health_content_health_provider_remediation'),
+            id: 'legacy.dashboard.reports.content.health.provider',
         );
     }
 
@@ -112,6 +114,7 @@ final class DashboardReportsHealthCheck implements ChecksExtensionHealth
             remediation: $missingWidgets === []
                 ? null
                 : $this->translation('capell-dashboard-reports::dashboard.health_dashboard_widgets_remediation'),
+            id: 'legacy.dashboard.reports.widgets',
         );
     }
 
@@ -128,6 +131,7 @@ final class DashboardReportsHealthCheck implements ChecksExtensionHealth
             remediation: $missingSettingsKeys === []
                 ? null
                 : $this->translation('capell-dashboard-reports::dashboard.health_dashboard_settings_contributor_remediation'),
+            id: 'legacy.dashboard.reports.settings.contributor',
         );
     }
 
@@ -144,6 +148,7 @@ final class DashboardReportsHealthCheck implements ChecksExtensionHealth
             remediation: $registered
                 ? null
                 : $this->translation('capell-dashboard-reports::dashboard.health_page_table_filter_extender_remediation'),
+            id: 'legacy.dashboard.reports.page.filters',
         );
     }
 

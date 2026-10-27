@@ -61,6 +61,13 @@ it('declares committed marketplace gallery assets for every required screenshot 
 
         throw_unless(is_string($screenshotPath), RuntimeException::class, 'Required Dashboard Reports screenshot contract entries must have screenshot paths.');
 
+        // Match gallery-quality.cjs: illustrative captures are documentation only.
+        $fixtureKind = $contractEntry['fixtureKind'] ?? null;
+
+        if (is_string($fixtureKind) && str_starts_with($fixtureKind, 'illustrative-')) {
+            continue;
+        }
+
         $requiredMarketplaceAssetPaths[] = str_replace('packages/dashboard-reports/', '', $screenshotPath);
     }
 
@@ -72,6 +79,7 @@ it('declares committed marketplace gallery assets for every required screenshot 
 it('keeps marketplace and package descriptions focused on shipped dashboard report behavior', function (): void {
     $packagePath = dirname(__DIR__, 3);
     $manifest = capell_json_file_array($packagePath . '/capell.json');
+    assertCapellPackageDescription('dashboard-reports', $manifest);
     $composer = capell_json_file_array($packagePath . '/composer.json');
     $packageTranslations = require $packagePath . '/resources/lang/en/package.php';
     $docsIndex = File::get($packagePath . '/docs/README.md');
@@ -84,8 +92,6 @@ it('keeps marketplace and package descriptions focused on shipped dashboard repo
         ->and($composer['description'] ?? null)->toBe($expectedSummary)
         ->and($packageTranslations['description'] ?? null)->toBe($expectedPackageDescription)
         ->and($docsIndex)->toContain($expectedDocsDescription)
-        ->and(data_get($manifest, 'description'))->toContain('Content Health widget flags scheduled, expired, stale, and URL-less pages')
-        ->and(data_get($manifest, 'description'))->toContain('Publishing Trend chart tracks published-vs-scheduled activity')
         ->and(data_get($manifest, 'description'))->not->toContain('generic CMS reporting widgets')
         ->and($composer['description'] ?? null)->not->toContain('generic CMS reporting widgets')
         ->and($packageTranslations['description'] ?? null)->not->toContain('Generic CMS reporting widgets')

@@ -127,6 +127,12 @@ This package has no schema impact. It extends Capell through `dashboard-widget` 
 1. Install the package: `composer require capell-app/dashboard-reports`.
 2. Open the package admin surface at `/admin` and confirm Dashboard Reports is available.
 
+## Upgrading
+
+No manual steps between minor versions.
+
+Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
+
 ## Next Steps
 
 - [Package docs](docs/README.md)
