@@ -2,100 +2,47 @@
 
 <!-- prettier-ignore-start -->
 
-## What This Plugin Adds
-
-Dashboard Reports is an **Available**, **No schema impact** Capell package in the **Capell Publishing** product group. It ships as `capell-app/dashboard-reports` and extends these surfaces: admin.
+## What It Does
 
 Dashboard Reports adds content health and publishing trend reports to the Capell admin dashboard, with CSV export and scheduled digest support.
 
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/dashboard-reports).
+- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/dashboard-reports).
+- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.66`, `capell-app/core ^1.0.66`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`.
+- **Install:** `composer require capell-app/dashboard-reports`.
+
 Editors see page health and publishing activity when they open the dashboard, and site owners can control which report widgets are visible.
 
-Status details:
-
-- Status: Available
-- Tier: premium
-- Bundle: publishing
-- Composer package: `capell-app/dashboard-reports`
-- Namespace: `Capell\DashboardReports`
-- Theme key: not applicable
-
-## Why It Matters
+## Who It Is For
 
 **For developers:** Report queries, settings resolution, and exports live in focused Actions and providers, leaving the widgets thin and testable.
 
 **For teams:** Teams can spot scheduled, expired, stale, or incomplete page records early and share the underlying data by export or digest.
 
-## Screens And Workflow
+## Quick Start
 
-Screenshot contract: `docs/screenshots.json`.
+1. Install the package: `composer require capell-app/dashboard-reports`.
+2. Open the package admin surface at `/admin` and confirm Dashboard Reports is available.
+
+## Configure
+
+- **Configuration files:** `config/capell-dashboard-reports.php`.
+- **Commands:** `php artisan capell:dashboard-reports:export`, `php artisan capell:dashboard-reports:send-digest`.
+
+## Limits And Pitfalls
+
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.66`, `capell-app/core ^1.0.66`.
+
+## Screens And Workflow
 
 ![Publishing trend dashboard widget](docs/screenshots/publishing-trend-dashboard-widget.png)
 
 ![Dashboard report visibility settings](docs/screenshots/dashboard-report-settings.png)
 
-- Publishing trend dashboard widget (admin, required evidence).
-- Content health dashboard widget (admin, supplementary evidence).
-- Dashboard report visibility settings (admin, required evidence).
-- Publishing trend dashboard widget with admin sidebar menu open (admin, supplementary evidence).
-
-## Technical Shape
-
-### Service providers
-
-- `Capell\DashboardReports\Providers\DashboardReportsServiceProvider`
-- `Capell\DashboardReports\Providers\AdminServiceProvider`
-
-### Config files
-
-- `packages/dashboard-reports/config/capell-dashboard-reports.php`
-
-### Filament classes
-
-- `DashboardReportsPageTableExtender`
-- `DashboardReportsDashboardSettingsContributor`
-- `ContentHealthFilamentWidget`
-- `PublishingTrendChartFilamentWidget`
-
-### Actions
-
-- `BuildDefaultContentHealthAction`
-- `BuildPublishingTrendAction`
-- `ExportContentHealthCsvAction`
-- `ExportPublishingTrendCsvAction`
-- `SendDashboardReportDigestAction`
-
-### Data objects
-
-- `PublishingTrendData`
-- `PublishingTrendPointData`
-- `ResolvedDashboardReportsSettingsData`
-
-### Command signatures
-
-- `capell:dashboard-reports:export`
-- `capell:dashboard-reports:send-digest`
-
-### Console command classes
-
-- `ExportDashboardReportCommand`
-- `SendDashboardReportDigestCommand`
-
-### Manifest contributions
-
-- `dashboard-widget: Capell\DashboardReports\Manifest\DashboardReportsDashboardFilamentWidgetsContribution`
-
-### Health checks
-
-- `Capell\DashboardReports\Health\DashboardReportsHealthCheck`
-
-### Blade views
-
-- `packages/dashboard-reports/resources/views/widgets/content-health.blade.php`
-
-
-## Data Model
-
-This package has no schema impact. It extends Capell through `dashboard-widget` contributions instead of declaring package-owned tables.
+- Publishing trend dashboard widget (admin).
+- Content health dashboard widget (admin).
+- Dashboard report visibility settings (admin).
+- Publishing trend dashboard widget with admin sidebar menu open (admin).
 
 ## Install Impact
 
@@ -111,21 +58,11 @@ This package has no schema impact. It extends Capell through `dashboard-widget` 
 - Cache tags: none declared.
 - Commands: `capell:dashboard-reports:export`, `capell:dashboard-reports:send-digest`.
 
-## Common Pitfalls
-
-- Keep required Capell packages on compatible v4 releases: `capell-app/admin`, `capell-app/core`.
-- Review package configuration before production-like verification: `config/capell-dashboard-reports.php`.
-
 ## Troubleshooting
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
-
-## Quick Start
-
-1. Install the package: `composer require capell-app/dashboard-reports`.
-2. Open the package admin surface at `/admin` and confirm Dashboard Reports is available.
 
 ## Upgrading
 
@@ -140,7 +77,7 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 - [Admin guide](docs/admin-guide.md)
 - Configuration files: [`config/capell-dashboard-reports.php`](config/capell-dashboard-reports.php).
 - [Troubleshooting](#troubleshooting)
-- [Screenshot contract](docs/screenshots.json)
+- [Developer reference](docs/reference.md)
 - [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)

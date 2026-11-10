@@ -123,6 +123,22 @@
     },
     "marketplace": {
         "summary": "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard: spot scheduled, expired, stale, and URL-less pages without opening a single resource.",
+        "problem": "Our site owners cannot easily spot stale or incomplete pages across the site.",
+        "outcome": "Our team can review content health and publishing activity on the dashboard.",
+        "faq": [
+            {
+                "question": "Which page issues can the dashboard highlight?",
+                "answer": "Content health reports can show scheduled, expired, stale or incomplete page records."
+            },
+            {
+                "question": "Can owners control the visible reports?",
+                "answer": "Site owners can control which report widgets are visible."
+            },
+            {
+                "question": "How can teams share report data?",
+                "answer": "The package supports CSV export and scheduled digests."
+            }
+        ],
         "screenshots": [
             {
                 "path": "docs/assets/marketplace/extension-card.jpg",
