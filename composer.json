@@ -1,6 +1,6 @@
 {
     "name": "capell-app/dashboard-reports",
-    "description": "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard: spot scheduled, expired, stale, and URL-less pages without opening a single resource.",
+    "description": "Admin dashboard cards for publishing pace and pages that need attention, with CSV export and email digest commands for Capell.",
     "type": "library",
     "license": "proprietary",
     "require": {

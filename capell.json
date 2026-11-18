@@ -6,7 +6,7 @@
     "kind": "package",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
-    "description": "Spot content health issues and publishing trends on the Capell admin dashboard, with CSV exports and scheduled digests.",
+    "description": "Shows publishing pace and the pages needing attention on the admin dashboard, with filtered links, a CSV export and an email digest.",
     "product": {
         "group": "Capell Publishing",
         "tier": "premium",
@@ -55,12 +55,7 @@
     },
     "settings": [],
     "permissions": [],
-    "capabilities": [
-        "dashboard-reports",
-        "dashboard-reports-admin",
-        "dashboard-report-digests",
-        "dashboard-report-widget-registry"
-    ],
+    "capabilities": ["dashboard-reports", "dashboard-reports-admin"],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -122,38 +117,43 @@
         "privateDocsRequested": true
     },
     "marketplace": {
-        "summary": "At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard: spot scheduled, expired, stale, and URL-less pages without opening a single resource.",
-        "problem": "Our site owners cannot easily spot stale or incomplete pages across the site.",
-        "outcome": "Our team can review content health and publishing activity on the dashboard.",
+        "summary": "Two admin dashboard cards show how much you publish and which pages are expired, scheduled, without an address or untouched for 90 days by default.",
+        "description": "Open the admin and see how much the team is publishing and which pages have slipped. A line chart compares published and scheduled pages over the period you choose, and a second card counts expired pages, scheduled pages, pages with no web address and pages nobody has edited for a set number of days. Click a count and the page list opens already filtered. Editors and admins see the cards for the sites they can access, and super admins see every site. Numbers can also be exported to CSV or emailed as a digest by a developer.",
+        "problem": "I only hear about expired or address-less pages when a visitor tells me.",
+        "outcome": "Editors see what needs fixing as they log in and click straight to it.",
         "faq": [
             {
-                "question": "Which page issues can the dashboard highlight?",
-                "answer": "Content health reports can show scheduled, expired, stale or incomplete page records."
+                "question": "Can I switch off a card I don't need?",
+                "answer": "Yes. Each card can be switched off in dashboard settings. Each person sees only the sites they have access to."
             },
             {
-                "question": "Can owners control the visible reports?",
-                "answer": "Site owners can control which report widgets are visible."
+                "question": "What counts as a page that needs attention?",
+                "answer": "Content health counts pages that may need attention, from expired ones to published ones untouched for 90 days by default. Pages with no web address are counted too, and the count links to a filtered page list."
             },
             {
-                "question": "How can teams share report data?",
-                "answer": "The package supports CSV export and scheduled digests."
+                "question": "Does it email reports to anyone?",
+                "answer": "Only if your developer sets it up. The reports can be saved as a CSV file or sent as a plain email digest, both from the command line, and the digest goes out only when they run it or add it to a schedule."
+            },
+            {
+                "question": "Does any of my content leave the site?",
+                "answer": "The email digest is the only thing that leaves your site. The two dashboard cards are read inside your admin."
             }
         ],
         "screenshots": [
             {
                 "path": "docs/assets/marketplace/extension-card.jpg",
-                "alt": "Dashboard Reports extension preview image",
-                "caption": "Dashboard Reports extension preview"
+                "alt": "Dashboard Reports card with a line chart and a settings screen above steps labelled Measure, Spot and Fix.",
+                "caption": "The card sets the publishing trend chart beside the dashboard settings."
             },
             {
                 "path": "docs/screenshots/publishing-trend-dashboard-widget.png",
-                "alt": "Dashboard Reports publishing trend widget with published and scheduled page series",
-                "caption": "Publishing trend widget capture"
+                "alt": "Publishing trend line chart over seven days, flat at zero, rising to 11 around October 2 and falling back to zero.",
+                "caption": "Publishing trend charts your pages across the date range you are looking at."
             },
             {
                 "path": "docs/screenshots/dashboard-report-settings.png",
-                "alt": "Dashboard Reports settings screen with widget visibility controls",
-                "caption": "Dashboard report settings capture"
+                "alt": "Settings page open on the Dashboard tab, listing Account, Filament Info and List Pages with an Enabled switch each.",
+                "caption": "Each dashboard card has an Enabled switch and a display order in settings."
             }
         ],
         "categories": ["admin", "operations"]

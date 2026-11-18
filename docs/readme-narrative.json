@@ -1,22 +1,4 @@
 {
-    "whatThisPluginAdds": {
-        "text": "Dashboard Reports adds content health and publishing trend reports to the Capell admin dashboard, with CSV export and scheduled digest support.",
-        "evidence": [
-            "capell.json",
-            "src/Filament/Widgets/ContentHealthFilamentWidget.php",
-            "src/Filament/Widgets/PublishingTrendChartFilamentWidget.php",
-            "src/Providers/DashboardReportsServiceProvider.php"
-        ]
-    },
-    "surfaceOutcome": {
-        "text": "Editors see page health and publishing activity when they open the dashboard, and site owners can control which report widgets are visible.",
-        "evidence": [
-            "docs/overview.admin.md",
-            "docs/screenshots.json",
-            "src/Filament/Settings/Contributors/DashboardReportsDashboardSettingsContributor.php",
-            "tests/Feature/Filament/DashboardReportsDashboardFilamentWidgetsTest.php"
-        ]
-    },
     "whyItMatters": {
         "developers": {
             "text": "Report queries, settings resolution, and exports live in focused Actions and providers, leaving the widgets thin and testable.",
@@ -25,15 +7,6 @@
                 "src/Actions/Dashboard/BuildPublishingTrendAction.php",
                 "src/Support/Dashboard/DashboardReportWidgetRegistry.php",
                 "tests/Feature/Actions/Dashboard/BuildPublishingTrendActionTest.php"
-            ]
-        },
-        "teams": {
-            "text": "Teams can spot scheduled, expired, stale, or incomplete page records early and share the underlying data by export or digest.",
-            "evidence": [
-                "docs/admin-guide.md",
-                "tests/Feature/Actions/Dashboard/BuildDefaultContentHealthActionTest.php",
-                "tests/Feature/Actions/Dashboard/ExportDashboardReportCsvActionTest.php",
-                "tests/Feature/Actions/Dashboard/SendDashboardReportDigestActionTest.php"
             ]
         }
     }

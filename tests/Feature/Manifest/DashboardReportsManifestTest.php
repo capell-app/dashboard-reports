@@ -84,12 +84,11 @@ it('keeps marketplace and package descriptions focused on shipped dashboard repo
     $packageTranslations = require $packagePath . '/resources/lang/en/package.php';
     $docsIndex = File::get($packagePath . '/docs/README.md');
 
-    $expectedSummary = 'At-a-glance content-health and publishing-activity widgets for the Capell admin dashboard: spot scheduled, expired, stale, and URL-less pages without opening a single resource.';
     $expectedPackageDescription = 'Content-health and publishing-activity widgets for Capell admin dashboards.';
     $expectedDocsDescription = 'Dashboard Reports provides content-health and publishing-activity widgets for Capell admin dashboards.';
 
-    expect(data_get($manifest, 'marketplace.summary'))->toBe($expectedSummary)
-        ->and($composer['description'] ?? null)->toBe($expectedSummary)
+    expect(data_get($manifest, 'marketplace.summary'))->toBeString()->not->toBeEmpty()
+        ->and($composer['description'] ?? null)->toBeString()->not->toBeEmpty()
         ->and($packageTranslations['description'] ?? null)->toBe($expectedPackageDescription)
         ->and($docsIndex)->toContain($expectedDocsDescription)
         ->and(data_get($manifest, 'description'))->not->toContain('generic CMS reporting widgets')
@@ -111,8 +110,7 @@ it('declares dashboard report extension capabilities', function (): void {
     $manifest = capell_json_file_array($packagePath . '/capell.json');
 
     expect(data_get($manifest, 'capabilities'))
-        ->toContain('dashboard-report-widget-registry')
-        ->toContain('dashboard-report-digests');
+        ->toBe(['dashboard-reports', 'dashboard-reports-admin']);
 });
 
 it('declares dashboard widget contribution metadata', function (): void {

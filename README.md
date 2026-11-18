@@ -2,27 +2,25 @@
 
 <!-- prettier-ignore-start -->
 
-## What It Does
+The admin dashboard gets two cards. Publishing trend is a line chart of published and scheduled pages across the date range you're looking at. Content health counts pages that may need attention, from expired ones to published ones untouched for 90 days by default.
 
-Dashboard Reports adds content health and publishing trend reports to the Capell admin dashboard, with CSV export and scheduled digest support.
+Each person sees only the sites they have access to, and each card can be switched off in dashboard settings. These reports can be exported as a CSV file or sent as a plain email digest. Both run from the command line, so a developer sets them up, and the digest goes out only when they run it or add it to a schedule. The digest is the only thing that leaves your site.
+
+Pages with no web address are counted beside "Pages without URLs". Click any count above zero and the page list opens showing just those pages.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/dashboard-reports).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/dashboard-reports).
 - **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.66`, `capell-app/core ^1.0.66`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/dashboard-reports`.
 
-Editors see page health and publishing activity when they open the dashboard, and site owners can control which report widgets are visible.
-
-## Who It Is For
-
-**For developers:** Report queries, settings resolution, and exports live in focused Actions and providers, leaving the widgets thin and testable.
-
-**For teams:** Teams can spot scheduled, expired, stale, or incomplete page records early and share the underlying data by export or digest.
-
 ## Quick Start
 
 1. Install the package: `composer require capell-app/dashboard-reports`.
 2. Open the package admin surface at `/admin` and confirm Dashboard Reports is available.
+
+## For Developers
+
+Report queries, settings resolution, and exports live in focused Actions and providers, leaving the widgets thin and testable.
 
 ## Configure
 
