@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "adac26b4ce1e9e1de545f68a1ff272ff73111696",
+                "commit": "e8ccf2545e17e850023c9be5d11a654499670b0e",
                 "providers": {
-                    "Providers/AdminServiceProvider.php": "8f8d6d1189c543749ebf706129d58aac15580ad7ffa9445e55dd46e7d3a76d74",
+                    "Providers/AdminServiceProvider.php": "5679ade0378c4d2946a2f8d6326b1611496102fef5e87adaeb7a274b0022681f",
                     "Providers/DashboardReportsServiceProvider.php": "2c4874700f913dbd5cfab700b6a155ff9c2259b30215a64fe69d6a46d828236c"
                 },
                 "configure": null
@@ -15,17 +15,6 @@
             "disabledContributions": [],
             "surfaces": {
                 "bindings": {
-                    "Capell\\Admin\\Contracts\\Dashboard\\ContentHealthDataProvider": {
-                        "concrete": [
-                            "<vendor>/laravel/framework/src/Illuminate/Container/Container.php",
-                            "Illuminate\\Container\\Container( $container,  $parameters): bound=Illuminate\\Foundation\\Application",
-                            {
-                                "abstract": "Capell\\Admin\\Contracts\\Dashboard\\ContentHealthDataProvider",
-                                "concrete": "Capell\\DashboardReports\\Support\\Dashboard\\DashboardReportsContentHealthDataProvider"
-                            }
-                        ],
-                        "shared": true
-                    },
                     "Capell\\DashboardReports\\Support\\Dashboard\\DashboardReportWidgetRegistry": {
                         "concrete": [
                             "<vendor>/laravel/framework/src/Illuminate/Container/Container.php",
@@ -62,6 +51,15 @@
                 "dashboard-widgets": {
                     "main:Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget": "Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget",
                     "main:Capell\\DashboardReports\\Filament\\Widgets\\PublishingTrendChartFilamentWidget": "Capell\\DashboardReports\\Filament\\Widgets\\PublishingTrendChartFilamentWidget"
+                },
+                "extenders": {
+                    "Capell\\Admin\\Contracts\\Dashboard\\ContentHealthDataProvider": [
+                        [
+                            "<package>/src/Providers/AdminServiceProvider.php",
+                            "Capell\\DashboardReports\\Providers\\AdminServiceProvider(Capell\\Admin\\Contracts\\Dashboard\\ContentHealthDataProvider $resolved):Capell\\Admin\\Contracts\\Dashboard\\ContentHealthDataProvider bound=Capell\\DashboardReports\\Providers\\AdminServiceProvider source=e79a89c09824270fb5217a4f1d8908ea",
+                            []
+                        ]
+                    ]
                 },
                 "manifest-health": [
                     [

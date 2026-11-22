@@ -87,16 +87,20 @@ final class BuildPublishingTrendAction
     private function bucketLabel(CarbonImmutable $start, CarbonImmutable $end): string
     {
         $displayEnd = $end->subSecond();
+        $locale = app()->getLocale();
+        $start->locale($locale);
+        $displayEnd->locale($locale);
+        $startLabel = $start->translatedFormat('M j');
 
         if ($start->isSameDay($displayEnd)) {
-            return $start->format('M j');
+            return $startLabel;
         }
 
         if ($start->isSameMonth($displayEnd)) {
-            return sprintf('%s - %s', $start->format('M j'), $displayEnd->format('j'));
+            return sprintf('%s - %s', $startLabel, $displayEnd->format('j'));
         }
 
-        return sprintf('%s - %s', $start->format('M j'), $displayEnd->format('M j'));
+        return sprintf('%s - %s', $startLabel, $displayEnd->translatedFormat('M j'));
     }
 
     /**

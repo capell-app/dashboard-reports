@@ -182,6 +182,27 @@ it('labels long-range publishing trend buckets as date ranges', function (): voi
         ->and($data->points[6]->label)->toBe('Nov 9 - Dec 31');
 });
 
+it('shows publishing trend dates in the active locale', function (string $locale, string $march): void {
+    $originalLocale = app()->getLocale();
+    app()->setLocale($locale);
+
+    try {
+        $day = CarbonImmutable::parse('2026-03-01 00:00:00');
+        $rangeStart = CarbonImmutable::parse('2026-02-28 00:00:00');
+        $daily = BuildPublishingTrendAction::run($day, $day->addDays(7));
+        $spanning = BuildPublishingTrendAction::run($rangeStart, $rangeStart->addDays(14));
+
+        expect($daily->points[0]->label)->toBe($march . ' 1')
+            ->and($spanning->points[0]->label)->toBe('Feb 28 - ' . $march . ' 1')
+            ->and($spanning->points[1]->label)->toBe($march . ' 2 - 3');
+    } finally {
+        app()->setLocale($originalLocale);
+    }
+})->with([
+    'German' => ['de', 'Mär'],
+    'English' => ['en', 'Mar'],
+]);
+
 it('does not expose unscoped publishing trend counts without an authenticated actor', function (): void {
     auth()->logout();
 

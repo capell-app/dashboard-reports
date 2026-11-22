@@ -44,12 +44,18 @@ final class AdminServiceProvider extends ServiceProvider
             return $this;
         }
 
-        $contentHealthDataProvider = $this->app->make(ContentHealthDataProvider::class);
+        // Decide on first resolution: resolving the binding here would run another package's
+        // schema probe (Publishing Studio's workspace check) while the application boots.
+        $this->app->extend(
+            ContentHealthDataProvider::class,
+            function (ContentHealthDataProvider $resolved): ContentHealthDataProvider {
+                if (! $resolved instanceof NullContentHealthDataProvider) {
+                    return $resolved;
+                }
 
-        if ($contentHealthDataProvider instanceof NullContentHealthDataProvider) {
-            $this->app->forgetInstance(ContentHealthDataProvider::class);
-            $this->app->singleton(ContentHealthDataProvider::class, DashboardReportsContentHealthDataProvider::class);
-        }
+                return $this->app->make(DashboardReportsContentHealthDataProvider::class);
+            },
+        );
 
         return $this;
     }

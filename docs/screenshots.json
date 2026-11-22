@@ -1,7 +1,8 @@
 {
     "package": "dashboard-reports",
     "composerName": "capell-app/dashboard-reports",
-    "generatedFor": "deployment-screenshot-runner",
+    "generatedFor": "shared-capell-screenshot-runner",
+    "provenancePolicy": "runner-only-v1",
     "requiresInstalledPackage": true,
     "composerRequires": [
         "capell-app/dashboard-reports",

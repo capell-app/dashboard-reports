@@ -8,8 +8,8 @@ Each person sees only the sites they have access to, and each card can be switch
 
 Pages with no web address are counted beside "Pages without URLs". Click any count above zero and the page list opens showing just those pages.
 
-- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/dashboard-reports).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/dashboard-reports).
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/dashboard-reports).
+- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/dashboard-reports).
 - **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.66`, `capell-app/core ^1.0.66`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/dashboard-reports`.
 
