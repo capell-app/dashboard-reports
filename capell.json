@@ -6,6 +6,7 @@
     "kind": "package",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
+    "launchStatus": "preview",
     "description": "Shows publishing pace and the pages needing attention on the admin dashboard, with filtered links, a CSV export and an email digest.",
     "product": {
         "group": "Capell Publishing",
