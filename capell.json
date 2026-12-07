@@ -41,6 +41,9 @@
             "settingsContributor": "Capell\\DashboardReports\\Filament\\Settings\\Contributors\\DashboardReportsDashboardSettingsContributor"
         }
     ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
     "database": {
         "migrations": false,
         "settings": false,
