@@ -31,7 +31,7 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
     private const string SCHEDULED_BACKGROUND_COLOR = 'rgb(var(--warning-500) / 0.12)';
 
     /** @var list<string> */
-    protected static array $rolesConfigKeys = ['editor', 'admin', 'super_admin'];
+    protected static array $rolesConfigKeys = ['author', 'editor', 'administrator', 'super_admin'];
 
     protected static string $settingsKey = 'publishing_trend';
 

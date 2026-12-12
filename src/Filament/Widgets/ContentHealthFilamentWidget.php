@@ -24,7 +24,7 @@ final class ContentHealthFilamentWidget extends Widget implements CapellFilament
     private const string REQUEST_MEMO_KEY = 'capell-dashboard-reports.content-health.request-memo';
 
     /** @var list<string> */
-    protected static array $rolesConfigKeys = ['editor', 'admin', 'super_admin'];
+    protected static array $rolesConfigKeys = ['author', 'editor', 'administrator', 'super_admin'];
 
     protected static string $settingsKey = 'content_health';
 

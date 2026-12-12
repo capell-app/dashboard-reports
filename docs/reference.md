@@ -26,17 +26,32 @@ Dashboard Reports is an **Available** Capell package in the **Capell Publishing*
 
 - `packages/dashboard-reports/config/capell-dashboard-reports.php`
 
+### Settings migrations
+
+- `packages/dashboard-reports/database/settings/2026_12_08_000001_add_dashboard_reports_digest_settings.php`
+
+### Settings classes
+
+- `DashboardReportsDigestSettings`
+
 ### Filament classes
 
 - `DashboardReportsPageTableExtender`
 - `DashboardReportsDashboardSettingsContributor`
+- `WeeklyDigestSettingsSchema`
 - `ContentHealthFilamentWidget`
 - `PublishingTrendChartFilamentWidget`
+
+### Extension contracts
+
+- `WeeklyDigestSection`
 
 ### Actions
 
 - `BuildDefaultContentHealthAction`
 - `BuildPublishingTrendAction`
+- `BuildWeeklyDigestAction`
+- `BuildWeeklyDigestSectionsAction`
 - `ExportContentHealthCsvAction`
 - `ExportPublishingTrendCsvAction`
 - `SendDashboardReportDigestAction`
@@ -46,6 +61,16 @@ Dashboard Reports is an **Available** Capell package in the **Capell Publishing*
 - `PublishingTrendData`
 - `PublishingTrendPointData`
 - `ResolvedDashboardReportsSettingsData`
+- `WeeklyDigestData`
+- `WeeklyDigestDayData`
+- `WeeklyDigestInsightsData`
+- `WeeklyDigestMetricData`
+- `WeeklyDigestRowData`
+- `WeeklyDigestSectionData`
+- `WeeklyDigestSourceData`
+- `WeeklyDigestStaffData`
+- `WeeklyDigestTableData`
+- `WeeklyDigestTrendingUrlData`
 
 ### Command signatures
 
@@ -60,6 +85,7 @@ Dashboard Reports is an **Available** Capell package in the **Capell Publishing*
 ### Manifest contributions
 
 - `dashboard-widget: Capell\DashboardReports\Manifest\DashboardReportsDashboardFilamentWidgetsContribution`
+- `setting: Capell\DashboardReports\Manifest\DashboardReportsDigestSettingsContribution`
 
 ### Health checks
 
@@ -67,11 +93,17 @@ Dashboard Reports is an **Available** Capell package in the **Capell Publishing*
 
 ### Blade views
 
+- `packages/dashboard-reports/resources/views/mail/partials/heading.blade.php`
+- `packages/dashboard-reports/resources/views/mail/partials/list-row.blade.php`
+- `packages/dashboard-reports/resources/views/mail/partials/share-row.blade.php`
+- `packages/dashboard-reports/resources/views/mail/partials/tile.blade.php`
+- `packages/dashboard-reports/resources/views/mail/weekly-digest-html.blade.php`
+- `packages/dashboard-reports/resources/views/mail/weekly-digest-text.blade.php`
 - `packages/dashboard-reports/resources/views/widgets/content-health.blade.php`
 
 
 ## Data Model
 
-This package has no schema impact. It extends Capell through `dashboard-widget` contributions instead of declaring package-owned tables.
+This package has no schema impact. It extends Capell through `dashboard-widget` contributions and `setting` contributions instead of declaring package-owned tables.
 
 <!-- prettier-ignore-end -->

@@ -26,4 +26,19 @@ return [
     |
     */
     'digest_recipients' => [],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Weekly digest schedule
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, the digest command runs once a week on the given day
+    | (0 is Sunday, 1 is Monday) at the given time in the app timezone, and
+    | each recipient is emailed once per week. It stays off until you switch it
+    | on, so nothing is emailed until recipients are configured and you want it.
+    |
+    */
+    'digest_schedule_enabled' => false,
+    'digest_schedule_day' => 1,
+    'digest_schedule_time' => '08:00',
 ];

@@ -47,12 +47,16 @@ it('sends dashboard report digests as each recipient actor', function (): void {
     expect($result)->toBe([
         'sent' => 1,
         'skipped' => 1,
+        'failed' => [],
     ])->and(auth()->user())->toBeNull();
 
     Notification::assertSentOnDemand(
         DashboardReportDigestNotification::class,
         function (DashboardReportDigestNotification $notification): bool {
-            return $notification->toMail(new class {})->subject === __('capell-dashboard-reports::dashboard.digest_subject');
+            return $notification->toMail(new class {})->subject === __('capell-dashboard-reports::dashboard.digest_subject', [
+                'from' => 'May 1, 2026',
+                'to' => 'May 8, 2026',
+            ]);
         },
     );
 });

@@ -55,12 +55,12 @@ CSV exports and digest emails are provided through operational commands rather t
 
 ### Add when needed
 
-| Need                                           | Enable                                             |
-| ---------------------------------------------- | -------------------------------------------------- |
-| See how publishing activity is trending        | The **Publishing trend** card                      |
-| Spot pages that need attention before a review | The **Content health** card                        |
-| Get the numbers without opening the admin      | A developer-scheduled **Dashboard Reports digest** |
-| Keep a record or build your own chart          | A developer-run CSV export of the report data      |
+| Need                                           | Enable                                        |
+| ---------------------------------------------- | --------------------------------------------- |
+| See how publishing activity is trending        | The **Publishing trend** card                 |
+| Spot pages that need attention before a review | The **Content health** card                   |
+| Get the numbers without opening the admin      | A developer-scheduled weekly digest email     |
+| Keep a record or build your own chart          | A developer-run CSV export of the report data |
 
 ### Keep it focused
 
@@ -83,4 +83,4 @@ CSV exports and digest emails are provided through operational commands rather t
 | **Stale pages (not updated in {days} days)** count keeps growing | Pages have not been updated in a while                                   | Filter for them, review the content, and refresh or retire each one                                     |
 | A number on a card looks wrong                                   | The card counts a specific thing over the current reporting window       | Open the page list and use the **Content health** filter to see the exact pages behind the count        |
 | The **Published pages** line looks flat                          | Little has gone live in this window, or work is still **Scheduled**      | Check the **Scheduled pages** series to see what is queued to publish later                             |
-| No **Dashboard Reports digest** email                            | No recipients or schedule may be configured, or the command has not run  | Ask your developer to check the configured recipients and scheduled digest command                      |
+| No weekly digest email                                           | No recipients or schedule may be configured, or the command has not run  | Ask your developer to check the configured recipients and scheduled digest command                      |

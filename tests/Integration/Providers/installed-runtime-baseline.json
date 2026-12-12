@@ -5,10 +5,10 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "e8ccf2545e17e850023c9be5d11a654499670b0e",
+                "commit": "450d26e291b34a7cb0702ffd2ba777244b501f23",
                 "providers": {
-                    "Providers/AdminServiceProvider.php": "5679ade0378c4d2946a2f8d6326b1611496102fef5e87adaeb7a274b0022681f",
-                    "Providers/DashboardReportsServiceProvider.php": "2c4874700f913dbd5cfab700b6a155ff9c2259b30215a64fe69d6a46d828236c"
+                    "Providers/AdminServiceProvider.php": "290df73ba988de3dc2aa545e7f6ed54bfc3edd82e9a0e4dd84b7562e01345f1b",
+                    "Providers/DashboardReportsServiceProvider.php": "5c0af7adc5382df777e6ec4a3d7ef705568da7717a0eea7e90cd850719f21f16"
                 },
                 "configure": null
             },
@@ -25,6 +25,17 @@
                             }
                         ],
                         "shared": true
+                    },
+                    "Capell\\DashboardReports\\Support\\Dashboard\\WeeklyDigestSectionRegistry": {
+                        "concrete": [
+                            "<vendor>/laravel/framework/src/Illuminate/Container/Container.php",
+                            "Illuminate\\Container\\Container( $container,  $parameters): bound=Illuminate\\Foundation\\Application",
+                            {
+                                "abstract": "Capell\\DashboardReports\\Support\\Dashboard\\WeeklyDigestSectionRegistry",
+                                "concrete": "Capell\\DashboardReports\\Support\\Dashboard\\WeeklyDigestSectionRegistry"
+                            }
+                        ],
+                        "shared": true
                     }
                 },
                 "commands": {
@@ -34,12 +45,18 @@
                 "config-defaults": {
                     "capell-dashboard-reports.php": {
                         "digest_recipients": [],
+                        "digest_schedule_day": 1,
+                        "digest_schedule_enabled": false,
+                        "digest_schedule_time": "08:00",
                         "stale_page_threshold_days": 90
                     }
                 },
                 "config-keys": [
                     "capell-dashboard-reports",
                     "capell-dashboard-reports.digest_recipients",
+                    "capell-dashboard-reports.digest_schedule_day",
+                    "capell-dashboard-reports.digest_schedule_enabled",
+                    "capell-dashboard-reports.digest_schedule_time",
                     "capell-dashboard-reports.stale_page_threshold_days"
                 ],
                 "config-values": {
@@ -69,6 +86,14 @@
                 ],
                 "receipt-emissions": [
                     [
+                        "admin-page",
+                        "extension-management-surface:capell-app/dashboard-reports:settings:dashboard_reports_digest",
+                        "Capell\\Admin\\Data\\Extensions\\ExtensionManagementSurfaceData",
+                        "Capell\\Admin\\Support\\CapellAdminManager",
+                        "admin",
+                        "context"
+                    ],
+                    [
                         "dashboard-widget",
                         "dashboard-widget:Capell\\DashboardReports\\Filament\\Widgets\\PublishingTrendChartFilamentWidget",
                         "Capell\\DashboardReports\\Filament\\Widgets\\PublishingTrendChartFilamentWidget",
@@ -86,6 +111,13 @@
                     ]
                 ],
                 "receipts": {
+                    "admin-page": [
+                        [
+                            "admin-page",
+                            "extension-management-surface:capell-app/dashboard-reports:settings:dashboard_reports_digest",
+                            "Capell\\Admin\\Data\\Extensions\\ExtensionManagementSurfaceData"
+                        ]
+                    ],
                     "dashboard-widget": [
                         [
                             "dashboard-widget",
@@ -96,6 +128,18 @@
                             "dashboard-widget",
                             "dashboard-widget:Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget",
                             "Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget"
+                        ]
+                    ],
+                    "setting": [
+                        [
+                            "setting",
+                            "settings-class:dashboard_reports_digest",
+                            "Capell\\DashboardReports\\Settings\\DashboardReportsDigestSettings"
+                        ],
+                        [
+                            "setting",
+                            "settings-schema:dashboard_reports_digest:WeeklyDigestSettingsSchema",
+                            "Capell\\DashboardReports\\Filament\\Settings\\WeeklyDigestSettingsSchema"
                         ]
                     ]
                 },
@@ -108,6 +152,32 @@
                         "regions": {
                             "main:Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget": "additional",
                             "main:Capell\\DashboardReports\\Filament\\Widgets\\PublishingTrendChartFilamentWidget": "additional"
+                        }
+                    },
+                    "Capell\\Admin\\Support\\Extensions\\ExtensionManagementSurfaceRegistry": {
+                        "surfaces": {
+                            "capell-app/dashboard-reports": [
+                                [
+                                    "Capell\\Admin\\Data\\Extensions\\ExtensionManagementSurfaceData",
+                                    {
+                                        "icon": "heroicon-o-envelope",
+                                        "label": "capell-dashboard-reports::dashboard.digest_settings_label",
+                                        "packageName": "capell-app/dashboard-reports",
+                                        "settingsGroup": "dashboard_reports_digest",
+                                        "type": "settings"
+                                    }
+                                ]
+                            ]
+                        }
+                    },
+                    "Capell\\Core\\Support\\Settings\\SettingsSchemaRegistry": {
+                        "schemas": {
+                            "dashboard_reports_digest": {
+                                "WeeklyDigestSettingsSchema": "Capell\\DashboardReports\\Filament\\Settings\\WeeklyDigestSettingsSchema"
+                            }
+                        },
+                        "settingsClasses": {
+                            "dashboard_reports_digest": "Capell\\DashboardReports\\Settings\\DashboardReportsDigestSettings"
                         }
                     },
                     "Capell\\DashboardReports\\Support\\Dashboard\\DashboardReportWidgetRegistry": {
@@ -127,6 +197,18 @@
                     "capell-admin:page-table-extender": [
                         "Capell\\DashboardReports\\Filament\\Extenders\\DashboardReportsPageTableExtender"
                     ],
+                    "capell.dashboard-reports.weekly-digest-section": [
+                        "Capell\\DashboardReports\\Bridges\\Shop\\ShopWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Bookings\\BookingsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\FormBuilder\\FormBuilderWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Newsletter\\NewsletterWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Comments\\CommentsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Events\\EventsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SiteMonitor\\SiteMonitorWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\LiveChat\\LiveChatWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SeoSuite\\SeoSuiteWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\UrlManager\\UrlManagerWeeklyDigestSection"
+                    ],
                     "capell.dashboard.settings_contributor": [
                         "Capell\\DashboardReports\\Filament\\Settings\\Contributors\\DashboardReportsDashboardSettingsContributor"
                     ]
@@ -134,6 +216,18 @@
                 "tags": {
                     "capell-admin:page-table-extender": [
                         "Capell\\DashboardReports\\Filament\\Extenders\\DashboardReportsPageTableExtender"
+                    ],
+                    "capell.dashboard-reports.weekly-digest-section": [
+                        "Capell\\DashboardReports\\Bridges\\Shop\\ShopWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Bookings\\BookingsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\FormBuilder\\FormBuilderWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Newsletter\\NewsletterWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Comments\\CommentsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Events\\EventsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SiteMonitor\\SiteMonitorWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\LiveChat\\LiveChatWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SeoSuite\\SeoSuiteWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\UrlManager\\UrlManagerWeeklyDigestSection"
                     ],
                     "capell.dashboard.settings_contributor": [
                         "Capell\\DashboardReports\\Filament\\Settings\\Contributors\\DashboardReportsDashboardSettingsContributor"
@@ -155,6 +249,17 @@
                             }
                         ],
                         "shared": true
+                    },
+                    "Capell\\DashboardReports\\Support\\Dashboard\\WeeklyDigestSectionRegistry": {
+                        "concrete": [
+                            "<vendor>/laravel/framework/src/Illuminate/Container/Container.php",
+                            "Illuminate\\Container\\Container( $container,  $parameters): bound=Illuminate\\Foundation\\Application",
+                            {
+                                "abstract": "Capell\\DashboardReports\\Support\\Dashboard\\WeeklyDigestSectionRegistry",
+                                "concrete": "Capell\\DashboardReports\\Support\\Dashboard\\WeeklyDigestSectionRegistry"
+                            }
+                        ],
+                        "shared": true
                     }
                 },
                 "commands": {
@@ -164,12 +269,18 @@
                 "config-defaults": {
                     "capell-dashboard-reports.php": {
                         "digest_recipients": [],
+                        "digest_schedule_day": 1,
+                        "digest_schedule_enabled": false,
+                        "digest_schedule_time": "08:00",
                         "stale_page_threshold_days": 90
                     }
                 },
                 "config-keys": [
                     "capell-dashboard-reports",
                     "capell-dashboard-reports.digest_recipients",
+                    "capell-dashboard-reports.digest_schedule_day",
+                    "capell-dashboard-reports.digest_schedule_enabled",
+                    "capell-dashboard-reports.digest_schedule_time",
                     "capell-dashboard-reports.stale_page_threshold_days"
                 ],
                 "config-values": {
@@ -191,6 +302,34 @@
                             }
                         }
                     }
+                },
+                "tagged-consumers": {
+                    "capell.dashboard-reports.weekly-digest-section": [
+                        "Capell\\DashboardReports\\Bridges\\Shop\\ShopWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Bookings\\BookingsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\FormBuilder\\FormBuilderWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Newsletter\\NewsletterWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Comments\\CommentsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Events\\EventsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SiteMonitor\\SiteMonitorWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\LiveChat\\LiveChatWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SeoSuite\\SeoSuiteWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\UrlManager\\UrlManagerWeeklyDigestSection"
+                    ]
+                },
+                "tags": {
+                    "capell.dashboard-reports.weekly-digest-section": [
+                        "Capell\\DashboardReports\\Bridges\\Shop\\ShopWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Bookings\\BookingsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\FormBuilder\\FormBuilderWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Newsletter\\NewsletterWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Comments\\CommentsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\Events\\EventsWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SiteMonitor\\SiteMonitorWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\LiveChat\\LiveChatWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\SeoSuite\\SeoSuiteWeeklyDigestSection",
+                        "Capell\\DashboardReports\\Bridges\\UrlManager\\UrlManagerWeeklyDigestSection"
+                    ]
                 },
                 "views": {
                     "capell-dashboard-reports": ["<package>/resources/views"]

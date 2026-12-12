@@ -9,11 +9,13 @@ use Capell\Admin\Contracts\DashboardSettingsContributor;
 use Capell\Admin\Contracts\Extenders\PageTableExtender;
 use Capell\Admin\Facades\CapellAdmin;
 use Capell\Admin\Support\Dashboard\NullContentHealthDataProvider;
+use Capell\Admin\Support\Notifications\AdminNotificationGroupRegistry;
 use Capell\Core\Support\Packages\RegistersInstalledRuntime;
 use Capell\DashboardReports\Filament\Extenders\DashboardReportsPageTableExtender;
 use Capell\DashboardReports\Filament\Settings\Contributors\DashboardReportsDashboardSettingsContributor;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsContentHealthDataProvider;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportWidgetRegistry;
+use Capell\DashboardReports\Support\Dashboard\WeeklyDigestSectionPreferences;
 use Illuminate\Support\ServiceProvider;
 use Override;
 
@@ -33,7 +35,17 @@ final class AdminServiceProvider extends ServiceProvider
             ->registerDashboardDataProviders()
             ->registerPageTableExtender()
             ->registerDashboardSettingsContributor()
-            ->registerDashboardFilamentWidgets();
+            ->registerDashboardFilamentWidgets()
+            ->registerDigestSectionPreferences();
+    }
+
+    private function registerDigestSectionPreferences(): self
+    {
+        $this->callAfterResolving(AdminNotificationGroupRegistry::class, static function (AdminNotificationGroupRegistry $groups): void {
+            resolve(WeeklyDigestSectionPreferences::class)->registerGroups($groups);
+        });
+
+        return $this;
     }
 
     private function registerDashboardDataProviders(): self

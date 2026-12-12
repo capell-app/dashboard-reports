@@ -10,7 +10,7 @@ Pages with no web address are counted beside "Pages without URLs". Click any cou
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/dashboard-reports).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/dashboard-reports).
-- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.66`, `capell-app/core ^1.0.87`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`.
+- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.80`, `capell-app/core ^1.0.92`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/dashboard-reports`.
 
 ## Quick Start
@@ -25,11 +25,12 @@ Report queries, settings resolution, and exports live in focused Actions and pro
 ## Configure
 
 - **Configuration files:** `config/capell-dashboard-reports.php`.
+- **Admin settings:** `Capell\DashboardReports\Settings\DashboardReportsDigestSettings`.
 - **Commands:** `php artisan capell:dashboard-reports:export`, `php artisan capell:dashboard-reports:send-digest`.
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.66`, `capell-app/core ^1.0.87`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.80`, `capell-app/core ^1.0.92`.
 
 ## Screens And Workflow
 
@@ -47,11 +48,11 @@ Report queries, settings resolution, and exports live in focused Actions and pro
 - Required packages: `capell-app/admin`, `capell-app/core`.
 - Admin navigation: no admin page or resource contribution is declared.
 - Admin/editor extensions: `dashboard-widget: DashboardReportsDashboardFilamentWidgetsContribution`.
-- Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
+- Permissions: `View:InsightsPage`, `View:SearchRankingsPage`.
 - Public routes: none declared.
 - Database changes: no package migrations declared.
 - Config: `config/capell-dashboard-reports.php`.
-- Settings: no package settings declared.
+- Settings: `Capell\DashboardReports\Settings\DashboardReportsDigestSettings`.
 - Queues or schedules: none declared.
 - Cache tags: none declared.
 - Commands: `capell:dashboard-reports:export`, `capell:dashboard-reports:send-digest`.
@@ -72,6 +73,7 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
+- [Worked extension examples](docs/extension-contracts.md)
 - [Admin guide](docs/admin-guide.md)
 - Configuration files: [`config/capell-dashboard-reports.php`](config/capell-dashboard-reports.php).
 - [Troubleshooting](#troubleshooting)
@@ -80,5 +82,6 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
+- Related packages: [Bookings](../bookings/README.md), [Comments](../comments/README.md), [Events](../events/README.md), [Form Builder](../form-builder/README.md), [Insights](../insights/README.md), [Live Chat](../live-chat/README.md), [Newsletter](../newsletter/README.md), [Publishing Studio](../publishing-studio/README.md), [SEO Checks](../seo-suite/README.md), [Shop](../shop/README.md), [Shop Admin](../shop-admin/README.md), [Site Monitor](../site-monitor/README.md), [Redirects](../url-manager/README.md).
 
 <!-- prettier-ignore-end -->

@@ -5,11 +5,29 @@
     "license": "proprietary",
     "require": {
         "php": "^8.4",
-        "capell-app/admin": "^1.0.66",
-        "capell-app/core": "^1.0.87",
+        "capell-app/admin": "^1.0.80",
+        "capell-app/core": "^1.0.92",
         "lorisleiva/laravel-actions": "^2.8",
         "spatie/laravel-data": "^4.5",
         "spatie/laravel-package-tools": "^1.14.1"
+    },
+    "conflict": {
+        "capell-app/insights": "<1.0.60"
+    },
+    "suggest": {
+        "capell-app/bookings": "Adds new bookings, cancellations and the busiest slots to the weekly digest.",
+        "capell-app/comments": "Adds new comments and those awaiting moderation to the weekly digest, for recipients who switch it on.",
+        "capell-app/events": "Adds event registrations, cancellations and the most popular events to the weekly digest.",
+        "capell-app/form-builder": "Adds submissions per form to the weekly digest.",
+        "capell-app/insights": "Adds visits, page views, visits by day, the most viewed and fastest-growing pages, and where visitors came from by source, country and device to the weekly digest.",
+        "capell-app/live-chat": "Adds new conversations, contact details left and chats waiting for your team to the weekly digest, for recipients who switch it on.",
+        "capell-app/newsletter": "Adds new subscribers and unsubscribes to the weekly digest.",
+        "capell-app/publishing-studio": "Adds the number of workspaces in review to the weekly digest.",
+        "capell-app/shop": "Holds the orders and products that the Shop Admin section of the weekly digest reads.",
+        "capell-app/shop-admin": "Adds paid orders, revenue and best-selling products to the weekly digest.",
+        "capell-app/seo-suite": "Adds Google Search clicks and impressions, the top and fastest-growing search queries and the pages losing clicks to the weekly digest.",
+        "capell-app/site-monitor": "Adds site monitor incidents and the monitors that failed most to the weekly digest.",
+        "capell-app/url-manager": "Adds the URLs first seen returning not found this week, with their hits, to the weekly digest."
     },
     "autoload": {
         "psr-4": {

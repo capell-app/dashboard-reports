@@ -17,7 +17,21 @@
     "surfaces": ["admin"],
     "dependencies": {
         "requires": ["capell-app/admin", "capell-app/core"],
-        "supports": [],
+        "supports": [
+            "capell-app/bookings",
+            "capell-app/comments",
+            "capell-app/events",
+            "capell-app/form-builder",
+            "capell-app/insights",
+            "capell-app/live-chat",
+            "capell-app/newsletter",
+            "capell-app/publishing-studio",
+            "capell-app/seo-suite",
+            "capell-app/shop",
+            "capell-app/shop-admin",
+            "capell-app/site-monitor",
+            "capell-app/url-manager"
+        ],
         "conflicts": []
     },
     "providers": {
@@ -39,6 +53,12 @@
                 "Capell\\DashboardReports\\Filament\\Widgets\\ContentHealthFilamentWidget"
             ],
             "settingsContributor": "Capell\\DashboardReports\\Filament\\Settings\\Contributors\\DashboardReportsDashboardSettingsContributor"
+        },
+        {
+            "type": "setting",
+            "class": "Capell\\DashboardReports\\Manifest\\DashboardReportsDigestSettingsContribution",
+            "settingsClass": "Capell\\DashboardReports\\Settings\\DashboardReportsDigestSettings",
+            "settingsGroup": "dashboard_reports_digest"
         }
     ],
     "uninstall": {
@@ -46,7 +66,7 @@
     },
     "database": {
         "migrations": false,
-        "settings": false,
+        "settings": true,
         "requiredTables": []
     },
     "commands": {
@@ -57,8 +77,10 @@
         "export": "capell:dashboard-reports:export",
         "digest": "capell:dashboard-reports:send-digest"
     },
-    "settings": [],
-    "permissions": [],
+    "settings": [
+        "Capell\\DashboardReports\\Settings\\DashboardReportsDigestSettings"
+    ],
+    "permissions": ["View:InsightsPage", "View:SearchRankingsPage"],
     "capabilities": ["dashboard-reports", "dashboard-reports-admin"],
     "security": {
         "riskTier": "low",
@@ -89,8 +111,8 @@
             "clients": []
         },
         "adminSurface": {
-            "authorization": "panel-auth",
-            "permissions": []
+            "authorization": "permissions",
+            "permissions": ["View:InsightsPage", "View:SearchRankingsPage"]
         }
     },
     "performance": {
@@ -163,6 +185,13 @@
         "categories": ["admin", "operations"]
     },
     "contributionTraceability": {
-        "deferredContributions": []
+        "deferredContributions": [],
+        "contributions": [
+            {
+                "type": "admin-page",
+                "key": "extension-management-surface:capell-app/dashboard-reports:settings:dashboard_reports_digest",
+                "providerBucket": "runtime"
+            }
+        ]
     }
 }

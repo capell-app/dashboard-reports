@@ -29,6 +29,16 @@ final class BuildDefaultContentHealthAction
 
     public const string PAGE_TABLE_FILTER_KEY = 'dashboard_reports_health';
 
+    /** The admin page list, without a filter. */
+    public static function pagesUrl(): string
+    {
+        try {
+            return PageResource::getUrl('index');
+        } catch (Throwable) {
+            return url(trim(trim(AdminPanelEntrypoint::path(), '/') . '/pages', '/'));
+        }
+    }
+
     public function handle(int $staleDays = self::DEFAULT_STALE_DAYS): ContentHealthData
     {
         $issues = [
@@ -70,11 +80,7 @@ final class BuildDefaultContentHealthAction
 
     private function pageIndexUrl(string $issueId): string
     {
-        try {
-            $url = PageResource::getUrl('index');
-        } catch (Throwable) {
-            $url = url(trim(trim(AdminPanelEntrypoint::path(), '/') . '/pages', '/'));
-        }
+        $url = self::pagesUrl();
 
         return $url . (str_contains($url, '?') ? '&' : '?') . Arr::query([
             'filters' => [

@@ -32,6 +32,11 @@ class DashboardReportsTestCase extends AbstractTestCase
             __DIR__ . '/../../../vendor/capell-app/admin/database/settings',
         );
 
+        $this->registerAndMigrateSettings(
+            ['2026_12_08_000001_add_dashboard_reports_digest_settings'],
+            __DIR__ . '/../database/settings',
+        );
+
         if ($this->app instanceof Application && $this->app->bound(SettingsMigrationProviderInterface::class)) {
             $this->registerAndMigrateSettings(
                 resolve(SettingsMigrationProviderInterface::class)->getSettingMigrations(),

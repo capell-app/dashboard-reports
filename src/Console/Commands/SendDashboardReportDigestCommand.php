@@ -18,7 +18,7 @@ final class SendDashboardReportDigestCommand extends Command
         {--to= : Digest range end date/time.}
         {--stale-days= : Content health stale-page threshold override.}';
 
-    protected $description = 'Send Dashboard Reports content health and publishing trend email digests.';
+    protected $description = 'Send the weekly Dashboard Reports site digest email.';
 
     public function handle(): int
     {
@@ -49,6 +49,14 @@ final class SendDashboardReportDigestCommand extends Command
             'sent' => $result['sent'],
             'skipped' => $result['skipped'],
         ]));
+
+        if ($result['failed'] !== []) {
+            $this->components->error(__('capell-dashboard-reports::dashboard.digest_failed', [
+                'recipients' => implode(', ', $result['failed']),
+            ]));
+
+            return self::FAILURE;
+        }
 
         return self::SUCCESS;
     }
@@ -98,7 +106,7 @@ final class SendDashboardReportDigestCommand extends Command
             return $this->parseDateOption($option, 'from');
         }
 
-        return now()->toImmutable()->subWeek()->startOfDay();
+        return now()->toImmutable()->startOfDay()->subWeek();
     }
 
     private function rangeEnd(): ?CarbonImmutable
@@ -109,7 +117,7 @@ final class SendDashboardReportDigestCommand extends Command
             return $this->parseDateOption($option, 'to');
         }
 
-        return now()->toImmutable()->endOfDay();
+        return now()->toImmutable()->startOfDay();
     }
 
     private function parseDateOption(string $value, string $name): ?CarbonImmutable
