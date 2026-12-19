@@ -10,7 +10,7 @@
     "description": "Shows publishing pace and the pages needing attention on the admin dashboard, with filtered links, a CSV export and an email digest.",
     "product": {
         "group": "Capell Publishing",
-        "tier": "premium",
+        "tier": "free",
         "bundle": "publishing"
     },
     "namespace": "Capell\\DashboardReports",
@@ -137,10 +137,10 @@
         }
     ],
     "commercial": {
-        "proposedLicense": "paid",
+        "proposedLicense": "free",
         "requestedCertification": "first-party",
-        "supportPolicy": "priority",
-        "privateDocsRequested": true
+        "supportPolicy": "capell-first-party",
+        "privateDocsRequested": false
     },
     "marketplace": {
         "summary": "Two admin dashboard cards show how much you publish and which pages are expired, scheduled, without an address or untouched for 90 days by default.",

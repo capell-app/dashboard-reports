@@ -9,7 +9,7 @@ Developer reference for `capell-app/dashboard-reports`. Start with the [README](
 Dashboard Reports is an **Available** Capell package in the **Capell Publishing** product group. It ships as `capell-app/dashboard-reports` and extends these surfaces: admin.
 
 - Status: Available
-- Tier: paid
+- Tier: free
 - Bundle: publishing
 - Composer package: `capell-app/dashboard-reports`
 - Namespace: `Capell\DashboardReports`

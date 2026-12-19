@@ -6,7 +6,7 @@
     "requiresInstalledPackage": true,
     "composerRequires": [
         "capell-app/dashboard-reports",
-        "capell-app/block-library"
+        "capell-app/layout-builder"
     ],
     "outputDirectory": "packages/dashboard-reports/docs/screenshots",
     "entries": [

@@ -48,6 +48,40 @@ class DashboardReportsWithSectionPackagesTestCase extends DashboardReportsTestCa
         Gate::policy(LiveChatConversation::class, LiveChatConversationPolicy::class);
     }
 
+    /** @return list<class-string> */
+    public static function sectionPackageProviders(): array
+    {
+        $providers = [];
+
+        foreach (self::SECTION_PACKAGES as $package) {
+            $manifest = json_decode((string) file_get_contents(__DIR__ . '/../../' . substr($package, strlen('capell-app/')) . '/capell.json'), true, flags: JSON_THROW_ON_ERROR);
+            $buckets = is_array($manifest) && is_array($manifest['providers'] ?? null) ? $manifest['providers'] : [];
+
+            foreach (['auth', 'runtime', 'admin', 'frontend'] as $bucket) {
+                foreach (is_array($buckets[$bucket] ?? null) ? $buckets[$bucket] : [] as $provider) {
+                    if (is_string($provider) && class_exists($provider)) {
+                        $providers[] = $provider;
+                    }
+                }
+            }
+        }
+
+        return array_values(array_unique($providers));
+    }
+
+    /**
+     * Core activates an installed package only when every provider its manifest names is loaded,
+     * and fails a test that loads only some, so each section package brings all of its providers.
+     *
+     * @param  Application  $app
+     * @return class-string[]
+     */
+    #[Override]
+    protected function getPackageProviders(mixed $app): array
+    {
+        return array_values(array_unique([...parent::getPackageProviders($app), ...self::sectionPackageProviders()]));
+    }
+
     /**
      * @param  Application  $app
      */

@@ -36,7 +36,7 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
     protected static string $settingsKey = 'publishing_trend';
 
     /** @var int|string|array<string, int|null> */
-    protected int|string|array $columnSpan = ['md' => 2];
+    protected int|string|array $columnSpan = ['lg' => 2];
 
     protected static ?int $sort = 1;
 
