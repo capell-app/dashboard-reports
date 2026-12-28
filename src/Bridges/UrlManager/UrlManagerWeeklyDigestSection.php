@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\DashboardReports\Bridges\UrlManager;
 
 use Capell\Admin\Support\Dashboard\DashboardSiteEvaluator;
+use Capell\Admin\Support\Permissions\CapellAbility;
 use Capell\Core\Facades\CapellCore;
 use Capell\DashboardReports\Bridges\CountsWeeklyDigestRows;
 use Capell\DashboardReports\Contracts\WeeklyDigestSection;
@@ -72,8 +73,8 @@ final class UrlManagerWeeklyDigestSection implements WeeklyDigestSection
             return false;
         }
 
-        return $actor->can(UrlManagerPermission::ViewNotFoundOpportunitiesPage->value)
-            || $actor->can(UrlManagerPermission::ManageNotFoundOpportunities->value);
+        return CapellAbility::allowsFor($actor, UrlManagerPermission::ViewNotFoundOpportunitiesPage->value)
+            || CapellAbility::allowsFor($actor, UrlManagerPermission::ManageNotFoundOpportunities->value);
     }
 
     #[Override]
@@ -201,7 +202,7 @@ final class UrlManagerWeeklyDigestSection implements WeeklyDigestSection
             return [];
         }
 
-        $manages = static fn (): bool => $actor->can(UrlManagerPermission::ManageNotFoundOpportunities->value);
+        $manages = static fn (): bool => CapellAbility::allowsFor($actor, UrlManagerPermission::ManageNotFoundOpportunities->value);
 
         if ($siteIds === null) {
             return $manages() ? null : [];

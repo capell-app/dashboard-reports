@@ -16,9 +16,9 @@ final class WeeklyDigestUrls
     public static function dashboard(): string
     {
         try {
-            return Filament::getPanel(AdminPanelEntrypoint::PANEL)?->getUrl() ?? url(AdminPanelEntrypoint::path());
+            return Filament::getPanel(AdminPanelEntrypoint::panel())?->getUrl() ?? url(AdminPanelEntrypoint::panelPath());
         } catch (Throwable) {
-            return url(AdminPanelEntrypoint::path());
+            return url(AdminPanelEntrypoint::panelPath());
         }
     }
 

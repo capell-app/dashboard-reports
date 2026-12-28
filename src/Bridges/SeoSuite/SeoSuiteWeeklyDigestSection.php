@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\DashboardReports\Bridges\SeoSuite;
 
+use Capell\Admin\Support\Permissions\CapellAbility;
 use Capell\Core\Facades\CapellCore;
 use Capell\DashboardReports\Contracts\WeeklyDigestSection;
 use Capell\DashboardReports\Data\Dashboard\WeeklyDigestMetricData;
@@ -13,7 +14,6 @@ use Capell\SeoSuite\Filament\Pages\SearchRankingsPage;
 use Capell\SeoSuite\Models\SearchConsoleQueryMetric;
 use Capell\SeoSuite\Models\SearchConsoleUrlMetric;
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -72,7 +72,7 @@ final class SeoSuiteWeeklyDigestSection implements WeeklyDigestSection
             return false;
         }
 
-        return $actor instanceof Authorizable && $actor->can('View:SearchRankingsPage');
+        return CapellAbility::allowsFor($actor, 'View:SearchRankingsPage');
     }
 
     #[Override]

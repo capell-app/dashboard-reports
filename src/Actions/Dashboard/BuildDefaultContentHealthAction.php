@@ -35,7 +35,7 @@ final class BuildDefaultContentHealthAction
         try {
             return PageResource::getUrl('index');
         } catch (Throwable) {
-            return url(trim(trim(AdminPanelEntrypoint::path(), '/') . '/pages', '/'));
+            return url(trim(trim(AdminPanelEntrypoint::panelPath(), '/') . '/pages', '/'));
         }
     }
 

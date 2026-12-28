@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\DashboardReports\Bridges\Insights;
 
 use Capell\Admin\Support\Dashboard\DashboardSiteEvaluator;
+use Capell\Admin\Support\Permissions\CapellAbility;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Page;
 use Capell\Core\Models\PageUrl;
@@ -23,7 +24,6 @@ use Capell\Insights\Data\InsightsWindowData;
 use Capell\Insights\Filament\Pages\InsightsPage;
 use Capell\Insights\Support\InsightsCountryName;
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Throwable;
 
@@ -524,7 +524,7 @@ final class DashboardReportsInsightsBridge
 
     private static function mayOpenInsights(Authenticatable $actor, ?int $siteId): bool
     {
-        $mayOpen = static fn (): bool => $actor instanceof Authorizable && $actor->can('View:InsightsPage');
+        $mayOpen = static fn (): bool => CapellAbility::allowsFor($actor, 'View:InsightsPage');
 
         return $siteId === null ? $mayOpen() : resolve(DashboardSiteEvaluator::class)->allows($actor, $siteId, $mayOpen);
     }
