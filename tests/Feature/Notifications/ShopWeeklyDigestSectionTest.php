@@ -73,7 +73,20 @@ it('shows paid orders, revenue and best-selling products to someone who may open
         ->toMatch('/Tea\s+4\s+↑ 2\s/u');
 });
 
-it('counts a store that serves two of the recipient\'s sites once', function (): void {
+it('counts an order in the week it was paid when it was placed the week before', function (): void {
+    $site = Site::factory()->create();
+    $this->createUser(['email' => 'olive@example.test'])->assignRoleForSite($site, 'digest_order_handler');
+    Date::setTestNow('2026-04-30 23:50:00');
+    $order = OrderFixtures::order(site: (string) $site->id);
+    Date::setTestNow('2026-05-01 00:10:00');
+    OrderFixtures::pay($order);
+
+    expect(renderShopDigest('olive@example.test'))
+        ->toMatch('/Paid orders\s+1\s+New\s/u')
+        ->toMatch('/Tea\s+2\s+New\s/u');
+});
+
+it("counts a store that serves two of the recipient's sites once", function (): void {
     $north = Site::factory()->create();
     $south = Site::factory()->create();
     $olive = $this->createUser(['email' => 'olive@example.test']);

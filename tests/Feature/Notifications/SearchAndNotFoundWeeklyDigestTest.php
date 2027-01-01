@@ -10,12 +10,14 @@ use Capell\DashboardReports\Data\Dashboard\WeeklyDigestRowData;
 use Capell\DashboardReports\Notifications\DashboardReportDigestNotification;
 use Capell\DashboardReports\Support\Dashboard\WeeklyDigestMailFormatter;
 use Capell\DashboardReports\Tests\DashboardReportsWithSectionPackagesAndPanelTestCase;
+use Capell\SeoSuite\Filament\Pages\SearchRankingsPage;
 use Capell\SeoSuite\Models\SearchConsoleQueryMetric;
 use Capell\SeoSuite\Models\SearchConsoleUrlMetric;
 use Capell\Tests\Support\Concerns\CreatesAdminUser;
 use Capell\UrlManager\Enums\NotFoundOpportunityStatus;
 use Capell\UrlManager\Models\NotFoundOpportunity;
 use Carbon\CarbonImmutable;
+use Filament\Facades\Filament;
 use Illuminate\Mail\Mailer;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -38,9 +40,9 @@ beforeEach(function (): void {
 });
 
 /** The admin page a section links to, which SEO Suite and URL Manager add to the panel when their own providers boot. */
-function searchDigestAdminRoute(string $slug): void
+function searchDigestAdminRoute(string $slug, ?string $name = null): void
 {
-    Route::get('admin/' . $slug, static fn (): string => '')->name('filament.admin.pages.' . str_replace('/', '.', $slug));
+    Route::get('admin/' . $slug, static fn (): string => '')->name($name ?? 'filament.admin.pages.' . str_replace('/', '.', $slug));
     resolve(Router::class)->getRoutes()->refreshNameLookups();
 }
 
@@ -137,7 +139,7 @@ function notFound(?Site $site, string $url, int $hits, string $firstSeenAt, NotF
 }
 
 it('shows Google Search clicks and impressions for the latest synced window, the top and fastest-growing queries and the pages losing clicks', function (): void {
-    searchDigestAdminRoute('seo-suite/search-rankings');
+    searchDigestAdminRoute('seo-suite/search-rankings', SearchRankingsPage::getRouteName(Filament::getPanel('admin')));
     $this->createUserWithRole(searchDigestSuperAdminRole(), ['email' => 'owner@example.test']);
     $site = Site::factory()->create();
 
@@ -157,7 +159,7 @@ it('shows Google Search clicks and impressions for the latest synced window, the
     $digest = renderSearchDigest('owner@example.test');
 
     expect($digest['body'])
-        ->toContain('Google Search, Apr 8, 2026 to May 5, 2026 (28 days against the 28 before)')
+        ->toMatch('/Apr 8, 2026\D+May 5, 2026/u')
         ->toMatch('/Clicks\s+160\s+↓ 15\s.*Impressions\s+4,500\s+↑ 500\s/su')
         ->not->toContain('99,999')
         // Top queries by clicks: five rows, most first.

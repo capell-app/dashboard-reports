@@ -32,7 +32,7 @@ it('exports report labels and numeric cells without deprecation or CSV corruptio
                 public function handle(CarbonImmutable $start, CarbonImmutable $end): PublishingTrendData
                 {
                     return new PublishingTrendData([
-                        new PublishingTrendPointData('Ordinary "quoted" label', -12, 25),
+                        new PublishingTrendPointData('Ordinary "quoted" label', -12),
                     ], -12, 25);
                 }
             });
@@ -55,9 +55,10 @@ it('exports report labels and numeric cells without deprecation or CSV corruptio
 
     $rows = array_map(static fn (string $row): array => str_getcsv($row, escape: ''), explode("\n", trim($csv)));
     expect($rows[1])->toBe($trend
-        ? ['Ordinary "quoted" label', '-12', '25']
+        ? ['Ordinary "quoted" label', '-12']
         : ['issue', 'Ordinary "quoted" label', '-12', 'https://example.test/?a=1,b=2']);
     if ($trend) {
-        expect($rows[2])->toBe([__('capell-dashboard-reports::dashboard.export_total_row'), '-12', '25']);
+        expect($rows[2])->toBe([__('capell-dashboard-reports::dashboard.export_total_row'), '-12'])
+            ->and($rows[3])->toBe([__('capell-dashboard-reports::dashboard.export_waiting_row'), '25']);
     }
 })->with(['content health' => false, 'publishing trend' => true]);

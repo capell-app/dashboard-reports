@@ -45,10 +45,10 @@ it('exports publishing trend widget buckets and totals as CSV', function (): voi
 
     $rows = dashboardReportsCsvRows(ExportPublishingTrendCsvAction::run($rangeStart, $rangeEnd));
 
-    expect($rows[0])->toBe(['Bucket', 'Published pages', 'Scheduled pages'])
-        ->and($rows)->toHaveCount(9)
-        ->and($rows[1])->toBe(['May 3', '1', '0'])
-        ->and($rows[8])->toBe(['Total', '1', '1']);
+    expect($rows[0])->toBe(['Bucket', 'Published pages'])
+        ->and($rows[1])->toBe(['May 3', '1'])
+        ->and($rows[8])->toBe(['Total', '1'])
+        ->and($rows[9])->toBe(['Waiting to go live', '1']);
 });
 
 /**
@@ -61,7 +61,7 @@ function dashboardReportsCsvRows(string $csv): array
     return array_map(
         static fn (string $line): array => array_map(
             static fn (?string $value): string => $value ?? '',
-            str_getcsv($line),
+            str_getcsv($line, escape: '\\'),
         ),
         $lines,
     );

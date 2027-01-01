@@ -25,7 +25,6 @@ final class ExportPublishingTrendCsvAction
             [
                 __('capell-dashboard-reports::dashboard.export_column_bucket'),
                 __('capell-dashboard-reports::dashboard.export_column_published_pages'),
-                __('capell-dashboard-reports::dashboard.export_column_scheduled_pages'),
             ],
         ];
 
@@ -33,14 +32,17 @@ final class ExportPublishingTrendCsvAction
             $rows[] = [
                 $point->label,
                 (string) $point->publishedCount,
-                (string) $point->scheduledCount,
             ];
         }
 
         $rows[] = [
             __('capell-dashboard-reports::dashboard.export_total_row'),
             (string) $data->totalPublished,
-            (string) $data->totalScheduled,
+        ];
+
+        $rows[] = [
+            __('capell-dashboard-reports::dashboard.export_waiting_row'),
+            (string) $data->waitingCount,
         ];
 
         return $this->toCsv($rows);

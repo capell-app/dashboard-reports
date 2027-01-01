@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'chart_published_pages' => 'Published pages',
-    'chart_scheduled_pages' => 'Scheduled pages',
+    'waiting_to_go_live' => '{0} No page is waiting to go live.|{1} One page is waiting to go live.|[2,*] :count pages are waiting to go live.',
     'content_health_filter' => 'Content health',
     'digest_arrows_hint' => 'Arrows compare with last week.',
     'digest_change_new' => 'New',
@@ -60,7 +60,7 @@ return [
     'digest_settings_label' => 'Weekly digest',
     'digest_settings_section_order' => 'Order of package sections',
     'digest_settings_section_order_helper' => 'Drag sections into digest order. New package sections go last. People can turn sections off in their notifications.',
-    'digest_settings_no_sections' => 'No installed package adds a weekly digest section yet. Shop, Bookings, Form Builder, Newsletter, Comments, Events, Site Monitor and Live Chat each add one.',
+    'digest_settings_no_sections' => 'No installed package adds a weekly digest section yet. Shop, Bookings, Form Builder, Newsletter, Comments, Events, Site Monitor, Live Chat, SEO Suite and URL Manager each add one.',
     'digest_preference_label' => 'Weekly digest: :section',
     'digest_preference_description' => 'Include the :section section in your weekly site digest. This only applies if you receive the digest.',
     'digest_shop_label' => 'Shop',
@@ -136,7 +136,7 @@ return [
     'export_column_issue_id' => 'Issue ID',
     'export_column_label' => 'Label',
     'export_column_published_pages' => 'Published pages',
-    'export_column_scheduled_pages' => 'Scheduled pages',
+    'export_waiting_row' => 'Waiting to go live',
     'export_invalid_date' => 'The :option date is not valid.',
     'export_invalid_range' => 'The publishing trend export start date must be before the end date.',
     'export_invalid_report' => 'Choose either content-health or publishing-trend.',

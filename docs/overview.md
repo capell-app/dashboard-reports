@@ -2,15 +2,15 @@
 
 <!-- prettier-ignore-start -->
 
-The admin dashboard gets two cards. Publishing trend is a line chart of published and scheduled pages across the date range you're looking at. Content health counts pages that may need attention, from expired ones to published ones untouched for 90 days by default.
+The admin dashboard gets two cards. Publishing trend is a line chart of published pages across the date range you're looking at, with the number of pages waiting to go live. Content health counts pages that may need attention, from expired ones to published ones untouched for 90 days by default.
 
-Each person sees only the sites they have access to, and each card can be switched off in dashboard settings. These reports can be exported as a CSV file or sent as a plain email digest. Both run from the command line, so a developer sets them up, and the digest goes out only when they run it or add it to a schedule. The digest is the only thing that leaves your site.
+Each person sees only the sites they have access to, and each card can be switched off in dashboard settings. These reports can be exported as a CSV file or sent as a weekly email digest. Both run from the command line, so a developer sets them up, and the digest goes out only when they run it or add it to a schedule. The digest is the only thing that leaves your site.
 
 Pages with no web address are counted beside "Pages without URLs". Click any count above zero and the page list opens showing just those pages.
 
 ## What it does
 
-Dashboard Reports adds two live, site-scoped reports to the main admin dashboard. **Publishing trend** plots published and scheduled pages across the selected dashboard period. **Content health** counts scheduled pages, expired pages, pages without URLs, and published pages not updated within the stale threshold.
+Dashboard Reports adds two live, site-scoped reports to the main admin dashboard. **Publishing trend** plots published pages across the selected dashboard period and says how many pages wait to go live. **Content health** counts scheduled pages, expired pages, pages without URLs, and published pages not updated within the stale threshold.
 
 ## Use the dashboard reports
 
@@ -24,7 +24,7 @@ If a report is missing, check the account's role, assigned sites, and dashboard 
 
 Exports are operator commands rather than admin buttons. `capell:dashboard-reports:export` accepts either `content-health` or `publishing-trend` and requires `--actor=<administrator-email>`. The command deliberately fails closed without an existing Capell account: it uses that account's site assignments to build the CSV.
 
-By default CSV is written to standard output; `--path` writes it to the requested server path. Content-health exports contain issue IDs, labels, counts, and filtered admin URLs. Publishing-trend exports contain seven date buckets and published/scheduled counts. Use `--from` and `--to` for a deliberate trend range and `--stale-days` for a one-off health threshold. Protect exported files as admin reporting data and remove them when no longer needed.
+By default CSV is written to standard output; `--path` writes it to the requested server path. Content-health exports contain issue IDs, labels, counts, and filtered admin URLs. Publishing-trend exports contain seven date buckets with the published count, a total, and the number of pages waiting to go live. Use `--from` and `--to` for a deliberate trend range and `--stale-days` for a one-off health threshold. Protect exported files as admin reporting data and remove them when no longer needed.
 
 ## Email digests and scheduling
 

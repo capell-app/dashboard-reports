@@ -27,7 +27,7 @@ it('plots exact counts without curves overshooting zero or the peak', function (
     $data = publishingTrendRenderedPayload('cachedData');
 
     expect(data_get($data, 'datasets.0.tension'))->toBe(0)
-        ->and(data_get($data, 'datasets.1.tension'))->toBe(0);
+        ->and(data_get($data, 'datasets'))->toHaveCount(1);
 });
 
 /** @return array<array-key, mixed> */
@@ -41,6 +41,7 @@ function publishingTrendRenderedPayload(string $name): array
         if (preg_match('/' . preg_quote($name, '/') . ": JSON\\.parse\\('([^']*)'\\)/", $attribute->nodeValue ?? '', $matches) !== 1) {
             continue;
         }
+
         $json = json_decode('"' . $matches[1] . '"', true, flags: JSON_THROW_ON_ERROR);
         assert(is_string($json));
         $payload = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
@@ -48,5 +49,6 @@ function publishingTrendRenderedPayload(string $name): array
 
         return $payload;
     }
+
     throw new RuntimeException('The rendered chart payload was missing: ' . $name);
 }

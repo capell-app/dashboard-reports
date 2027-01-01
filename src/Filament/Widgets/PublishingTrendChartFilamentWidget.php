@@ -9,6 +9,7 @@ use Capell\Admin\Filament\Concerns\GatedByRoleAndSettings;
 use Capell\Admin\Filament\Concerns\HasDashboardDateRange;
 use Capell\Admin\Filament\Concerns\HasLineChartOptions;
 use Capell\DashboardReports\Actions\Dashboard\BuildPublishingTrendAction;
+use Capell\DashboardReports\Data\Dashboard\PublishingTrendData;
 use Capell\DashboardReports\Data\Dashboard\PublishingTrendPointData;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Arr;
@@ -26,10 +27,6 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
 
     private const string PUBLISHED_BACKGROUND_COLOR = 'rgb(var(--primary-500) / 0.12)';
 
-    private const string SCHEDULED_BORDER_COLOR = 'rgb(var(--warning-600) / 1)';
-
-    private const string SCHEDULED_BACKGROUND_COLOR = 'rgb(var(--warning-500) / 0.12)';
-
     /** @var list<string> */
     protected static array $rolesConfigKeys = ['author', 'editor', 'administrator', 'super_admin'];
 
@@ -40,10 +37,20 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
 
     protected static ?int $sort = 1;
 
+    private ?PublishingTrendData $trend = null;
+
     #[Override]
     public function getHeading(): string
     {
         return __('capell-dashboard-reports::dashboard.widget_publishing_trend');
+    }
+
+    #[Override]
+    public function getDescription(): string
+    {
+        $waiting = $this->trend()->waitingCount;
+
+        return trans_choice('capell-dashboard-reports::dashboard.waiting_to_go_live', $waiting, ['count' => $waiting]);
     }
 
     /** @return array<string, mixed> */
@@ -60,8 +67,7 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
     #[Override]
     protected function getData(): array
     {
-        [$rangeStart, $rangeEnd] = $this->getDashboardDateRange();
-        $data = BuildPublishingTrendAction::run($rangeStart, $rangeEnd);
+        $data = $this->trend();
 
         return [
             'datasets' => [
@@ -75,21 +81,19 @@ final class PublishingTrendChartFilamentWidget extends ChartWidget implements Ca
                     'backgroundColor' => self::PUBLISHED_BACKGROUND_COLOR,
                     'tension' => 0,
                 ],
-                [
-                    'label' => __('capell-dashboard-reports::dashboard.chart_scheduled_pages'),
-                    'data' => array_map(
-                        fn (PublishingTrendPointData $point): int => $point->scheduledCount,
-                        $data->points,
-                    ),
-                    'borderColor' => self::SCHEDULED_BORDER_COLOR,
-                    'backgroundColor' => self::SCHEDULED_BACKGROUND_COLOR,
-                    'tension' => 0,
-                ],
             ],
             'labels' => array_map(
                 fn (PublishingTrendPointData $point): string => $point->label,
                 $data->points,
             ),
         ];
+    }
+
+    /** The line and the sentence above it come from one reading. */
+    private function trend(): PublishingTrendData
+    {
+        [$rangeStart, $rangeEnd] = $this->getDashboardDateRange();
+
+        return $this->trend ??= BuildPublishingTrendAction::run($rangeStart, $rangeEnd, $this->getDashboardSiteId());
     }
 }

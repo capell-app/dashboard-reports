@@ -158,7 +158,7 @@
             },
             {
                 "question": "Does it email reports to anyone?",
-                "answer": "Only if your developer sets it up. The reports can be saved as a CSV file or sent as a plain email digest, both from the command line, and the digest goes out only when they run it or add it to a schedule."
+                "answer": "Only if your developer sets it up. The reports can be saved as a CSV file or sent as a weekly email digest, both from the command line, and the digest goes out only when they run it or add it to a schedule."
             },
             {
                 "question": "Does any of my content leave the site?",
@@ -166,6 +166,11 @@
             }
         ],
         "screenshots": [
+            {
+                "path": "docs/screenshots/dashboard-reports-close-up.webp",
+                "alt": "Content health list counting missing descriptions, duplicate titles, empty content and stale pages.",
+                "caption": "Four content checks show at a glance what needs an editor’s attention."
+            },
             {
                 "path": "docs/assets/marketplace/extension-card.jpg",
                 "alt": "Dashboard Reports card with a line chart and a settings screen above steps labelled Measure, Spot and Fix.",

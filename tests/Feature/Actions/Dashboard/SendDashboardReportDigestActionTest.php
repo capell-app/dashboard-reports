@@ -8,6 +8,7 @@ use Capell\DashboardReports\Notifications\DashboardReportDigestNotification;
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
 use Capell\Tests\Support\Concerns\CreatesAdminUser;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Spatie\Permission\Models\Role;
 
@@ -26,6 +27,7 @@ beforeEach(function (): void {
 
 it('sends dashboard report digests as each recipient actor', function (): void {
     Notification::fake();
+    $log = Log::spy();
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-05-08 12:00:00'));
 
     $this->createUserWithRole(digestSuperAdminRole(), [
@@ -49,6 +51,9 @@ it('sends dashboard report digests as each recipient actor', function (): void {
         'skipped' => 1,
         'failed' => [],
     ])->and(auth()->user())->toBeNull();
+
+    // Somebody has to learn that one address reaches nobody.
+    $log->shouldHaveReceived('warning')->once()->withArgs(static fn (string $message, array $context): bool => $context === ['address' => 'm******@example.test']);
 
     Notification::assertSentOnDemand(
         DashboardReportDigestNotification::class,

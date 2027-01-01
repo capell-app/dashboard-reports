@@ -70,7 +70,7 @@ final class DashboardReportsPageTableExtender implements PageTableExtender
         }
 
         return match ($value) {
-            ContentHealthIssue::ScheduledPages->value => $query->pending(),
+            ContentHealthIssue::ScheduledPages->value => $this->scheduled($query),
             ContentHealthIssue::ExpiredPages->value => $query->expired(),
             ContentHealthIssue::PagesWithoutUrls->value => $query->whereDoesntHave('pageUrls'),
             ContentHealthIssue::StalePages->value => $query
@@ -80,5 +80,18 @@ final class DashboardReportsPageTableExtender implements PageTableExtender
                     ->stalePageThresholdDays)),
             default => $query,
         };
+    }
+
+    /**
+     * @param  Builder<Model>  $query
+     * @return Builder<Model>
+     */
+    private function scheduled(Builder $query): Builder
+    {
+        /** @var Builder<Page> $pages */
+        $pages = $query;
+        $pages->scheduled();
+
+        return $query;
     }
 }

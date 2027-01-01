@@ -1,6 +1,6 @@
 ## What it does
 
-Dashboard Reports adds two live, site-scoped reports to the main admin dashboard. **Publishing trend** plots published and scheduled pages across the selected dashboard period. **Content health** counts scheduled pages, expired pages, pages without URLs, and published pages not updated within the stale threshold.
+Dashboard Reports adds two live, site-scoped reports to the main admin dashboard. **Publishing trend** plots published pages across the selected dashboard period and says how many pages wait to go live. **Content health** counts scheduled pages, expired pages, pages without URLs, and published pages not updated within the stale threshold.
 
 ## Use the dashboard reports
 
@@ -14,7 +14,7 @@ If a report is missing, check the account's role, assigned sites, and dashboard 
 
 Exports are operator commands rather than admin buttons. `capell:dashboard-reports:export` accepts either `content-health` or `publishing-trend` and requires `--actor=<administrator-email>`. The command deliberately fails closed without an existing Capell account: it uses that account's site assignments to build the CSV.
 
-By default CSV is written to standard output; `--path` writes it to the requested server path. Content-health exports contain issue IDs, labels, counts, and filtered admin URLs. Publishing-trend exports contain seven date buckets and published/scheduled counts. Use `--from` and `--to` for a deliberate trend range and `--stale-days` for a one-off health threshold. Protect exported files as admin reporting data and remove them when no longer needed.
+By default CSV is written to standard output; `--path` writes it to the requested server path. Content-health exports contain issue IDs, labels, counts, and filtered admin URLs. Publishing-trend exports contain seven date buckets with the published count, a total, and the number of pages waiting to go live. Use `--from` and `--to` for a deliberate trend range and `--stale-days` for a one-off health threshold. Protect exported files as admin reporting data and remove them when no longer needed.
 
 ## Email digests and scheduling
 

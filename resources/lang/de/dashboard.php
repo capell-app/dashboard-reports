@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'chart_published_pages' => 'Veröffentlichte Seiten',
-    'chart_scheduled_pages' => 'Geplante Seiten',
+    'waiting_to_go_live' => '{0} Keine Seite wartet auf ihre Veröffentlichung.|{1} Eine Seite wartet auf ihre Veröffentlichung.|[2,*] :count Seiten warten auf ihre Veröffentlichung.',
     'content_health_filter' => 'Inhaltsqualität',
     'digest_arrows_hint' => 'Die Pfeile vergleichen mit der letzten Woche.',
     'digest_change_new' => 'Neu',
@@ -60,7 +60,7 @@ return [
     'digest_settings_label' => 'Wöchentliche Zusammenfassung',
     'digest_settings_section_order' => 'Reihenfolge der Paketbereiche',
     'digest_settings_section_order_helper' => 'Ziehen Sie die Bereiche in die Reihenfolge, in der sie in der wöchentlichen Zusammenfassung erscheinen. Ein Bereich aus einem neu installierten Paket wird am Ende angefügt. Jede Person kann einen Bereich in ihren Benachrichtigungseinstellungen abschalten.',
-    'digest_settings_no_sections' => 'Noch kein installiertes Paket fügt der wöchentlichen Zusammenfassung einen Bereich hinzu. Shop, Bookings, Form Builder, Newsletter, Comments, Events, Site Monitor und Live Chat fügen nach der Installation jeweils einen hinzu.',
+    'digest_settings_no_sections' => 'Noch kein installiertes Paket fügt der wöchentlichen Zusammenfassung einen Bereich hinzu. Shop, Bookings, Form Builder, Newsletter, Comments, Events, Site Monitor, Live Chat, SEO Suite und URL Manager fügen nach der Installation jeweils einen hinzu.',
     'digest_preference_label' => 'Wöchentliche Zusammenfassung: :section',
     'digest_preference_description' => 'Den Bereich :section in Ihre wöchentliche Zusammenfassung aufnehmen. Gilt nur, wenn Sie die Zusammenfassung erhalten.',
     'digest_shop_label' => 'Shop',
@@ -136,7 +136,7 @@ return [
     'export_column_issue_id' => 'Problem-ID',
     'export_column_label' => 'Bezeichnung',
     'export_column_published_pages' => 'Veröffentlichte Seiten',
-    'export_column_scheduled_pages' => 'Geplante Seiten',
+    'export_waiting_row' => 'Warten auf Veröffentlichung',
     'export_invalid_date' => 'Das Datum :option ist ungültig.',
     'export_invalid_range' => 'Das Startdatum des Exports des Veröffentlichungstrends muss vor dem Enddatum liegen.',
     'export_invalid_report' => 'Wählen Sie entweder content-health oder publishing-trend.',

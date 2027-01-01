@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Capell\Core\Models\Page;
+use Capell\Core\Support\Publishing\PublishSentinel;
 use Capell\DashboardReports\Actions\Dashboard\BuildPublishingTrendAction;
 use Capell\DashboardReports\Data\Dashboard\PublishingTrendPointData;
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
@@ -49,7 +50,7 @@ it('builds a publishing trend series for the selected dashboard period', functio
 
     expect($data->points)->toHaveCount(7)
         ->and($data->totalPublished)->toBe(2)
-        ->and($data->totalScheduled)->toBe(1);
+        ->and($data->waitingCount)->toBe(1);
 });
 
 it('maps grouped publishing trend aggregates back to the expected buckets', function (): void {
@@ -79,12 +80,8 @@ it('maps grouped publishing trend aggregates back to the expected buckets', func
         fn (PublishingTrendPointData $point): int => $point->publishedCount,
         $data->points,
     ))->toBe([1, 1, 0, 1, 0, 0, 0])
-        ->and(array_map(
-            fn (PublishingTrendPointData $point): int => $point->scheduledCount,
-            $data->points,
-        ))->toBe([0, 0, 0, 1, 0, 1, 0])
         ->and($data->totalPublished)->toBe(3)
-        ->and($data->totalScheduled)->toBe(2);
+        ->and($data->waitingCount)->toBe(3);
 });
 
 it('counts pages on publishing trend bucket boundaries once', function (): void {
@@ -127,47 +124,21 @@ it('resolves the publishing trend in a bounded number of grouped queries', funct
 
     DB::disableQueryLog();
 
-    // Two grouped bucket aggregates (published + scheduled), instead of the previous
-    // 15 per-bucket COUNT round-trips and all-window scheduled total.
+    // One grouped aggregate for the line and one count for the pages waiting.
     expect(count($pageSelectQueries))->toBeLessThanOrEqual(2);
 });
 
-it('counts scheduled pages on publishing trend bucket boundaries once', function (): void {
-    CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-04-27 00:00:00'));
-
-    $rangeStart = CarbonImmutable::now()->startOfWeek();
-    $rangeEnd = CarbonImmutable::now()->endOfWeek();
-    $bucketSeconds = max(1, (int) ($rangeStart->diffInSeconds($rangeEnd) / 7));
-    $firstBoundary = $rangeStart->addSeconds($bucketSeconds);
-
-    Page::factory()->pending()->create([
-        'visible_from' => $firstBoundary,
-    ]);
-
-    $data = BuildPublishingTrendAction::run(...dashboardReportsThisWeekRange());
-    $scheduledCount = array_reduce(
-        $data->points,
-        fn (int $total, PublishingTrendPointData $point): int => $total + $point->scheduledCount,
-        0,
-    );
-
-    expect($data->totalScheduled)->toBe(1)
-        ->and($scheduledCount)->toBe(1);
-});
-
-it('keeps the scheduled total scoped to the selected dashboard range', function (): void {
+it('counts every page waiting to go live, whatever the period, and no draft', function (): void {
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-05-03 12:00:00'));
 
-    Page::factory()->pending()->create([
-        'visible_from' => CarbonImmutable::parse('2026-05-03 18:00:00'),
-    ]);
-    Page::factory()->pending()->create([
-        'visible_from' => CarbonImmutable::parse('2026-08-01 09:00:00'),
-    ]);
+    Page::factory()->pending()->create(['visible_from' => CarbonImmutable::parse('2026-05-03 18:00:00')]);
+    Page::factory()->pending()->create(['visible_from' => CarbonImmutable::parse('2026-08-01 09:00:00')]);
+    Page::factory()->create(['visible_from' => PublishSentinel::draftValue(), 'visible_until' => null]);
 
-    $data = BuildPublishingTrendAction::run(...dashboardReportsThisWeekRange());
+    // The dashboard's own default period ends today.
+    $data = BuildPublishingTrendAction::run(CarbonImmutable::now()->subDays(30), CarbonImmutable::now());
 
-    expect($data->totalScheduled)->toBe(1);
+    expect($data->waitingCount)->toBe(2);
 });
 
 it('labels long-range publishing trend buckets as date ranges', function (): void {
@@ -216,5 +187,5 @@ it('does not expose unscoped publishing trend counts without an authenticated ac
     $data = BuildPublishingTrendAction::run(...dashboardReportsThisWeekRange());
 
     expect($data->totalPublished)->toBe(0)
-        ->and($data->totalScheduled)->toBe(0);
+        ->and($data->waitingCount)->toBe(0);
 });

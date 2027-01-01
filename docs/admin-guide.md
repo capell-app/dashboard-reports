@@ -8,7 +8,7 @@ This guide is for the people who read the admin dashboard: owners and editors wh
 
 1. Open your admin dashboard. This is the first screen you see when you sign in.
 2. Find the **Publishing trend** card.
-3. The card shows two series over the current reporting window: **Published pages** (pages that went live) and **Scheduled pages** (pages set to go live later).
+3. The line shows **Published pages** (pages that went live) over the current reporting window. The sentence above it says how many pages have a date to go live that has not come yet, whatever window you look at. Drafts are not counted.
 4. Compare the two to see whether your team has been publishing more or less than usual, and how much is still queued up to go out.
 
 ![An administrator checks whether publishing and scheduling activity changed during the current reporting window.](screenshots/publishing-trend-dashboard-widget.png)
@@ -82,5 +82,5 @@ CSV exports and digest emails are provided through operational commands rather t
 | **Content health** shows pages without URLs                      | Those pages have no public address yet                                   | Filter the page list by **Content health**, open each page, and give it a URL                           |
 | **Stale pages (not updated in {days} days)** count keeps growing | Pages have not been updated in a while                                   | Filter for them, review the content, and refresh or retire each one                                     |
 | A number on a card looks wrong                                   | The card counts a specific thing over the current reporting window       | Open the page list and use the **Content health** filter to see the exact pages behind the count        |
-| The **Published pages** line looks flat                          | Little has gone live in this window, or work is still **Scheduled**      | Check the **Scheduled pages** series to see what is queued to publish later                             |
+| The **Published pages** line looks flat                          | Little has gone live in this window, or work is still **Scheduled**      | Read the sentence above the line: it says how many pages are waiting to go live                         |
 | No weekly digest email                                           | No recipients or schedule may be configured, or the command has not run  | Ask your developer to check the configured recipients and scheduled digest command                      |

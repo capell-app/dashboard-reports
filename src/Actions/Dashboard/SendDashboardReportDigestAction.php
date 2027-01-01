@@ -17,7 +17,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 use Throwable;
@@ -55,6 +57,10 @@ final class SendDashboardReportDigestAction
                 $actor = $this->resolveActor($email);
 
                 if (! $actor instanceof Authenticatable) {
+                    // Mistyped, or somebody who has left. Nobody else would ever notice.
+                    Log::warning('An address in capell-dashboard-reports.digest_recipients belongs to no user, so it gets no weekly digest.', [
+                        'address' => Str::mask($email, '*', 1, max(1, (int) strpos($email, '@') - 1)),
+                    ]);
                     $skipped++;
 
                     continue;

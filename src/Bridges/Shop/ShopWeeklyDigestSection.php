@@ -16,6 +16,7 @@ use Capell\Shop\Enums\ShopOrderStatus;
 use Capell\Shop\Models\Product;
 use Capell\Shop\Models\ShopOrder;
 use Capell\Shop\Models\ShopOrderLine;
+use Capell\Shop\Models\ShopOrderPayment;
 use Capell\Shop\Models\StoreSite;
 use Capell\ShopAdmin\Actions\BuildShopReportAction;
 use Capell\ShopAdmin\Data\ShopReportRequestData;
@@ -136,6 +137,9 @@ final class ShopWeeklyDigestSection implements WeeklyDigestSection
     }
 
     /**
+     * Orders by the day their money came in, as Shop reports counts them. An order placed one
+     * week and paid the next would otherwise be missing from both weeks' digests.
+     *
      * @param  list<string>|null  $storeIds  Null for every store.
      * @return Builder<ShopOrder>
      */
@@ -152,10 +156,17 @@ final class ShopWeeklyDigestSection implements WeeklyDigestSection
             $query->whereIn($table . '.store_id', $storeIds);
         }
 
+        $payments = (new ShopOrderPayment)->getTable();
+
         return $query
             ->where($table . '.status', ShopOrderStatus::Paid->value)
-            ->where($table . '.created_at', '>=', $start)
-            ->where($table . '.created_at', '<', $end);
+            ->whereExists(
+                ShopOrderPayment::query()
+                    ->whereColumn($payments . '.order_id', $table . '.id')
+                    ->whereColumn($payments . '.store_id', $table . '.store_id')
+                    ->where($payments . '.created_at', '>=', $start)
+                    ->where($payments . '.created_at', '<', $end),
+            );
     }
 
     /**
@@ -306,7 +317,7 @@ final class ShopWeeklyDigestSection implements WeeklyDigestSection
         if ($names === null) {
             $query->limit(WeeklyDigestTableData::ROW_LIMIT);
         } else {
-            $query->whereIn($lines . '.product_name', array_map('strval', $names));
+            $query->whereIn($lines . '.product_name', array_map(strval(...), $names));
         }
 
         $units = [];

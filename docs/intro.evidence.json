@@ -8,7 +8,7 @@
         ]
     },
     {
-        "claim": "Publishing trend is a line chart of published and scheduled pages across the date range you're looking at.",
+        "claim": "Publishing trend is a line chart of published pages across the date range you're looking at, with the number of pages waiting to go live.",
         "evidence": [
             "src/Filament/Widgets/PublishingTrendChartFilamentWidget.php",
             "src/Actions/Dashboard/BuildPublishingTrendAction.php"
@@ -41,7 +41,7 @@
         ]
     },
     {
-        "claim": "These reports can be exported as a CSV file or sent as a plain email digest.",
+        "claim": "These reports can be exported as a CSV file or sent as a weekly email digest.",
         "evidence": [
             "src/Console/Commands/ExportDashboardReportCommand.php",
             "src/Actions/Dashboard/ExportContentHealthCsvAction.php",

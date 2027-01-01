@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Capell\Core\Models\Page;
+use Capell\Core\Support\Publishing\PublishSentinel;
 use Capell\DashboardReports\Actions\Dashboard\BuildDefaultContentHealthAction;
 use Capell\DashboardReports\Support\Dashboard\DashboardReportsContentHealthDataProvider;
 use Capell\DashboardReports\Tests\DashboardReportsTestCase;
@@ -30,6 +31,17 @@ it('builds default CMS content health issues from core pages', function (): void
         ->and($issues->get('expired_pages')['count'])->toBe(1)
         ->and($issues->get('pages_without_urls')['count'])->toBe(2)
         ->and($issues->get('scheduled_pages')['label'])->toBe(__('capell-dashboard-reports::dashboard.issue_scheduled_pages'));
+});
+
+it('does not count drafts as scheduled pages', function (): void {
+    $this->actingAsAdmin();
+
+    Page::factory()->pending()->create();
+    Page::factory()->create(['visible_from' => PublishSentinel::draftValue(), 'visible_until' => null]);
+
+    $counts = capell_test_collect(BuildDefaultContentHealthAction::run()->issues->toArray())->pluck('count', 'id');
+
+    expect($counts->get('scheduled_pages'))->toBe(1);
 });
 
 it('builds filtered page resource deep links for each content health issue', function (): void {

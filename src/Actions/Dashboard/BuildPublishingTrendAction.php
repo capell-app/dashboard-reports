@@ -15,7 +15,7 @@ use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 
 /**
- * @method static PublishingTrendData run(CarbonImmutable $rangeStart, CarbonImmutable $rangeEnd)
+ * @method static PublishingTrendData run(CarbonImmutable $rangeStart, CarbonImmutable $rangeEnd, ?int $siteId = null)
  */
 final class BuildPublishingTrendAction
 {
@@ -24,7 +24,7 @@ final class BuildPublishingTrendAction
 
     private const int BUCKET_COUNT = 7;
 
-    public function handle(CarbonImmutable $rangeStart, CarbonImmutable $rangeEnd): PublishingTrendData
+    public function handle(CarbonImmutable $rangeStart, CarbonImmutable $rangeEnd, ?int $siteId = null): PublishingTrendData
     {
         $buckets = $this->buildBuckets($rangeStart, $rangeEnd);
 
@@ -35,17 +35,9 @@ final class BuildPublishingTrendAction
             . $grammar->wrap($page->qualifyColumn('created_at')) . ')';
 
         $publishedCounts = $this->bucketedCounts(
-            $this->basePageQuery()->publishedDate(),
+            $this->basePageQuery($siteId)->publishedDate(),
             $publishedColumnExpression,
             $buckets,
-            useRawColumn: true,
-        );
-
-        $scheduledCounts = $this->bucketedCounts(
-            $this->basePageQuery()->pending(),
-            $page->qualifyColumn('visible_from'),
-            $buckets,
-            useRawColumn: false,
         );
 
         $points = [];
@@ -54,14 +46,14 @@ final class BuildPublishingTrendAction
             $points[] = new PublishingTrendPointData(
                 label: $this->bucketLabel($bucket['start'], $bucket['end']),
                 publishedCount: $publishedCounts[$index] ?? 0,
-                scheduledCount: $scheduledCounts[$index] ?? 0,
             );
         }
 
         return new PublishingTrendData(
             points: $points,
             totalPublished: array_sum($publishedCounts),
-            totalScheduled: array_sum($scheduledCounts),
+            // All of them, whenever they go live: a period that ends today holds none.
+            waitingCount: $this->basePageQuery($siteId)->scheduled()->count(),
         );
     }
 
@@ -111,10 +103,9 @@ final class BuildPublishingTrendAction
      * @param  list<array{start: CarbonImmutable, end: CarbonImmutable, includeRangeEnd: bool}>  $buckets
      * @return list<int>
      */
-    private function bucketedCounts(Builder $query, string $column, array $buckets, bool $useRawColumn): array
+    private function bucketedCounts(Builder $query, string $column, array $buckets): array
     {
         $grammar = $query->getQuery()->getGrammar();
-        $wrappedColumn = $useRawColumn ? $column : $grammar->wrap($column);
         $dateFormat = $grammar->getDateFormat();
 
         $selects = [];
@@ -122,12 +113,12 @@ final class BuildPublishingTrendAction
 
         foreach ($buckets as $index => $bucket) {
             $upperOperator = $bucket['includeRangeEnd'] ? '<=' : '<';
-            $selects[] = sprintf('SUM(CASE WHEN %s >= ? AND %s %s ? THEN 1 ELSE 0 END) AS bucket_%d', $wrappedColumn, $wrappedColumn, $upperOperator, $index);
+            $selects[] = sprintf('SUM(CASE WHEN %s >= ? AND %s %s ? THEN 1 ELSE 0 END) AS bucket_%d', $column, $column, $upperOperator, $index);
             $bindings[] = $bucket['start']->format($dateFormat);
             $bindings[] = $bucket['end']->format($dateFormat);
         }
 
-        (new SqlFragment(implode(', ', $selects), $bindings))->applySelect($query->getQuery());
+        new SqlFragment(implode(', ', $selects), $bindings)->applySelect($query->getQuery());
         $row = $query->first();
 
         $counts = [];
@@ -141,12 +132,18 @@ final class BuildPublishingTrendAction
     }
 
     /**
+     * The pages the person may see, on one chosen site or on all of theirs.
+     *
      * @return Builder<Page>
      */
-    private function basePageQuery(): Builder
+    private function basePageQuery(?int $siteId): Builder
     {
         /** @var Builder<Page> $query */
         $query = SiteScope::applyForCurrentActor(Page::query(), denyWhenMissingActor: true);
+
+        if ($siteId !== null) {
+            $query->where($query->getModel()->qualifyColumn('site_id'), $siteId);
+        }
 
         return $query;
     }
